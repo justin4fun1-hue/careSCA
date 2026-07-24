@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🚶 SCA 出行指南（含鞋）</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, #6b9b8e 0%, #d97706 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.25);
+  text-align: center;
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; }
+.hero p { color: #f0f7f3; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+.section-tag {
+  display: inline-block;
+  background: #f0f7f3;
+  color: var(--primary-dark);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  margin-right: 4px;
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #f0f7f3; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid #c8553d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🚶 行</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🚶🚌</div>
+    <h1>出行指南 · 含鞋的选择</h1>
+    <p>SCA 患者<strong>出行</strong> · <strong>购物</strong> · <strong>交通工具</strong><br>
+    安全出门 = 保持<strong>社会连接</strong></p>
+  </div>
+
+  <div class="tip">
+    <strong>🚶 SCA 患者出行的 3 大风险：</strong><br>
+    ① <strong>路况复杂</strong> = 摔倒高发<br>
+    ② <strong>交通不便</strong> = 心理孤立<br>
+    ③ <strong>疲劳过度</strong> = 加重病情<br>
+    选对工具 + 选对时间 + 有人陪 = 安全出行
+  </div>
+
+  <!-- 0. 鞋的选择（出行第一步） -->
+  <div class="section">
+    <div class="section-title">👟 0. 鞋的选择（出行第一步）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">防摔关键</span>
+      <span class="section-tag">必选对</span>
+    </div>
+
+    <div class="intro">
+      鞋 = <strong>脚的安全</strong>。SCA 患者选错鞋 = <strong>每天都在摔</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 鞋的 5 大要点</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>防滑底</strong>（最关键，鞋底深纹）</li>
+        <li><strong>包脚跟</strong>（不能拖鞋/凉拖）</li>
+        <li><strong>松紧带/魔术贴</strong>（不系鞋带）</li>
+        <li>鞋头<strong>宽</strong>（不挤脚趾）</li>
+        <li><strong>矮跟</strong>（鞋跟 1-2 cm）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 推荐鞋型</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>运动鞋</strong>（首选，平衡好）</li>
+        <li><strong>休闲鞋</strong>（包脚跟 + 魔术贴）</li>
+        <li><strong>防滑拖鞋</strong>（在家穿）</li>
+        <li><strong>雨鞋</strong>（雨天出行必备）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">❌ 必避</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>拖鞋</strong>（无后跟，易掉）</li>
+        <li><strong>高跟</strong>（重心不稳）</li>
+        <li><strong>松糕底</strong>（易崴脚）</li>
+        <li><strong>布鞋</strong>（无防滑，雨天危险）</li>
+        <li><strong>光脚/袜子</strong>（最易滑）</li>
+        <li><strong>过紧的鞋</strong>（脚趾麻木）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 鞋的更换</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>鞋底<strong>磨平了</strong>马上换</li>
+        <li>防滑纹<strong>消失</strong> = 摔跤风险</li>
+        <li>每年<strong>至少 1 双新鞋</strong></li>
+        <li>建议家里/公司/外出<strong>各 1 双</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">穿鞋辅助工具</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>长柄鞋拔</strong>（站着穿鞋）</li>
+        <li><strong>穿袜器</strong>（弯腰困难者必备）</li>
+        <li><strong>弹性鞋带</strong>（不用系）</li>
+        <li><strong>魔术贴</strong>（改鞋带）</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- 1. 出行准备 -->
+  <div class="section">
+    <div class="section-title">📋 1. 出行前准备</div>
+
+    <div class="intro">
+      出门前<strong>必查 5 件事</strong>，少一件不出门。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">出门必查 5 件事</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>① <strong>天气</strong>：雨雪天不出门</li>
+        <li>② <strong>身体状况</strong>：今天是否头晕/疲劳</li>
+        <li>③ <strong>目的地</strong>：是否有<strong>无障碍通道</strong></li>
+        <li>④ <strong>同行人</strong>：<strong>必有人陪</strong>（中后期）</li>
+        <li>⑤ <strong>应急</strong>：手机满电 + 紧急联系人</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">出门必带</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>手机</strong>（满电 + 紧急联系人置顶）</li>
+        <li><strong>水</strong>（防脱水）</li>
+        <li><strong>常用药</strong>（如降压药）</li>
+        <li><strong>身份证</strong>（应急用）</li>
+        <li>少量<strong>现金</strong>（手机没电用）</li>
+        <li><strong>拐杖/助行器/轮椅</strong>（按需）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">最佳出行时间</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>早上 9-11 点</strong>（精力最好）</li>
+        <li><strong>下午 2-4 点</strong>（避免中午高温）</li>
+        <li>避免：<strong>早起</strong>（关节僵硬）</li>
+        <li>避免：<strong>晚 8 点后</strong>（光线差）</li>
+        <li>避免：<strong>雨雪</strong>天气</li>
+        <li>避免：<strong>极度疲劳</strong> 时</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. 步行 -->
+  <div class="section">
+    <div class="section-title">🚶 2. 步行出行（早期适用）</div>
+
+    <div class="intro">
+      SCA 早期可以<strong>短距离步行</strong>。<br>
+      注意安全 + 不走远。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">选对路</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>选<strong>平坦</strong>的路（公园、小区）</li>
+        <li>避免：<strong>人多</strong>的路段</li>
+        <li>避免：<strong>楼梯</strong>多</li>
+        <li>避免：<strong>路面不平</strong>（石板、坑洼）</li>
+        <li>避免：<strong>光线差</strong>的小巷</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">步行原则</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>距离<strong>不超过 1 公里</strong></li>
+        <li>时间<strong>不超过 30 分钟</strong></li>
+        <li>穿<strong>防滑鞋</strong></li>
+        <li>不<strong>边走边看手机</strong></li>
+        <li>不<strong>戴耳机</strong>（影响平衡）</li>
+        <li>必<strong>有人陪</strong>（中后期）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. 拐杖助行器 -->
+  <div class="section">
+    <div class="section-title">🦯 3. 拐杖 / 助行器</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">中期必备</span>
+    </div>
+
+    <div class="intro">
+      拐杖 / 助行器 = <strong>第 2 条腿</strong>。<br>
+      不要觉得"丢人"——它<strong>保护你</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">拐杖的选择</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>高度：<strong>手腕高度</strong>（肘弯 15-30°）</li>
+        <li>把手：<strong>软垫</strong>（防手麻）</li>
+        <li>底端：<strong>防滑垫</strong>（必装）</li>
+        <li>四脚拐<strong>更稳</strong>（比单脚）</li>
+        <li>每年<strong>检查底端</strong>是否磨损</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">助行器（更稳）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>稳定</strong>比拐杖好，但占地方</li>
+        <li>适合：<strong>中期</strong>走路不稳</li>
+        <li>选<strong>带轮子</strong>的（好推）</li>
+        <li>有<strong>刹车</strong>（防滑走）</li>
+        <li>有<strong>座椅</strong>（走累坐）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">使用技巧</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>拐杖和<strong>坏腿同侧</strong>（交替）</li>
+        <li>先<strong>拐杖</strong>，再<strong>坏腿</strong>，再<strong>好腿</strong></li>
+        <li>上下楼：<strong>上楼好腿先，下楼坏腿先</strong></li>
+        <li>雨雪天<strong>不用</strong>拐杖（太滑）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. 轮椅 -->
+  <div class="section">
+    <div class="section-title">🦽 4. 轮椅出行（中期后期）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">长途出行</span>
+    </div>
+
+    <div class="intro">
+      轮椅 = <strong>长距离出行的必备工具</strong>。<br>
+      中期可短距离自己推，后期<strong>必有人推</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">轮椅选择</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>短期（<strong>可折叠</strong>）：轻便，临时用</li>
+        <li>长期（<strong>不可折叠</strong>）：稳，可改装</li>
+        <li>有<strong>减压坐垫</strong>（必装，防压疮）</li>
+        <li>有<strong>安全带</strong>（防摔出）</li>
+        <li>轮椅<strong>每周检查</strong>（轮胎、刹车）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">自推轮椅（早期/中期）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>双手<strong>同步推</strong>轮圈</li>
+        <li>上坡：身体<strong>前倾</strong></li>
+        <li>下坡：身体<strong>后仰</strong>，慢慢倒着下</li>
+        <li>过门槛：<strong>翘前轮</strong>（翘轮椅）</li>
+        <li>距离<strong>不超过 1 公里</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">轮椅防压疮</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>每 <strong>30-60 分钟</strong> 减压</li>
+        <li>双手撑扶手<strong>抬起身体</strong> 30 秒</li>
+        <li>或身体<strong>向左右倾</strong>各 30 秒</li>
+        <li>用<strong>凝胶坐垫</strong>或<strong>充气坐垫</strong></li>
+        <li>检查<strong>皮肤</strong>发红就是警告</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. 公共交通 -->
+  <div class="section">
+    <div class="section-title">🚌 5. 公共交通</div>
+
+    <div class="intro">
+      SCA 患者<strong>可以坐公交地铁</strong>，但要注意。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">公交车</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>选<strong>低地板</strong>公交（方便上下）</li>
+        <li>不坐<strong>前门</strong>（颠簸）</li>
+        <li>坐<strong>爱心专座</strong>（空间大）</li>
+        <li>必<strong>抓稳扶手</strong></li>
+        <li>急刹车<strong>易摔倒</strong>，要小心</li>
+        <li>下车<strong>提前一站按铃</strong>，给司机反应时间</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">地铁</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>选<strong>无障碍电梯</strong>的站</li>
+        <li>避开<strong>早晚高峰</strong>（人多）</li>
+        <li>走<strong>无障碍通道</strong>（找工作人员）</li>
+        <li>有<strong>爱心轮椅位</strong>（车厢尽头）</li>
+        <li>上下车<strong>注意间隙</strong>（防卡轮子）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">出租车 / 网约车</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>叫车选<strong>无障碍车</strong>（app 可选）</li>
+        <li>告诉司机<strong>需要帮助</strong></li>
+        <li>尽量<strong>坐前排</strong>（易上下）</li>
+        <li>带<strong>折叠轮椅</strong>放后备箱</li>
+        <li>下车<strong>慢慢来</strong>，不急</li>
+      </ul>
+    </div>
+
+    <div class="warning">
+      <div class="warning-label">⚠️ 交通禁止</div>
+      • <strong>开车</strong>（SCA 反应慢，禁用！）<br>
+      • <strong>骑自行车</strong>（平衡差）<br>
+      • <strong>骑电动车</strong>（更危险）<br>
+      • <strong>摩托车</strong>（绝对禁止）<br>
+      • 高峰<strong>挤公交</strong>（被推摔倒）
+    </div>
+  </div>
+
+  <!-- 6. 长途出行 -->
+  <div class="section">
+    <div class="section-title">🚄 6. 长途出行（高铁/飞机）</div>
+
+    <div class="intro">
+      SCA 患者<strong>可以出远门</strong>，但要充分准备。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">高铁/火车</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>提前<strong>预约重点旅客服务</strong>（12306）</li>
+        <li>到站<strong>联系工作人员</strong>协助上车</li>
+        <li>优先<strong>无障碍座位</strong>（车厢连接处）</li>
+        <li>长途中<strong>每 2 小时起身活动</strong></li>
+        <li>带<strong>防血栓袜</strong>（长途必备）</li>
+        <li>带<strong>轮椅</strong>（可折叠）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">飞机</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>提前<strong>申请轮椅服务</strong>（航司）</li>
+        <li>值机<strong>走爱心通道</strong></li>
+        <li>登机<strong>优先</strong>（避免拥挤）</li>
+        <li>长途中<strong>每 1-2 小时动动腿</strong></li>
+        <li>穿<strong>防血栓袜</strong>（飞机必备）</li>
+        <li>带<strong>常用药</strong>在随身包</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">自驾（让别人开）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>绝对不开车</strong>（SCA 禁用）</li>
+        <li>坐<strong>副驾</strong>或后排</li>
+        <li>长途<strong>每 2 小时休息</strong></li>
+        <li>带<strong>水和小零食</strong></li>
+        <li>晕车<strong>提前吃晕车药</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. 购物 -->
+  <div class="section">
+    <div class="section-title">🛒 7. 购物（早期/中期）</div>
+
+    <div class="intro">
+      购物 = <strong>生活基本能力</strong>，尽量自己完成。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">购物准备</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>列<strong>购物清单</strong>（不漏买）</li>
+        <li>带<strong>购物车</strong>或<strong>买菜车</strong>（不拎重物）</li>
+        <li>用<strong>购物 APP</strong>（送货上门）</li>
+        <li>不<strong>去高峰</strong>（人多易挤）</li>
+        <li>不<strong>囤货</strong>（少量多次）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">超市购物</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>选<strong>小超市</strong>（近、东西少）</li>
+        <li>用<strong>购物车</strong>（可当拐杖）</li>
+        <li>不<strong>蹲下</strong>够低层（家人帮）</li>
+        <li>不<strong>踮脚</strong>够高层（家人帮）</li>
+        <li>结账<strong>走无障碍通道</strong></li>
+        <li>时间<strong>不超过 30 分钟</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">网上购物（推荐）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用<strong>手机 APP</strong>（美团、京东到家）</li>
+        <li>选<strong>送货上门</strong>（免出门）</li>
+        <li>家人<strong>帮取</strong>（不重）</li>
+        <li>这是<strong>最推荐</strong>的购物方式</li>
+        <li>尤其<strong>雨雪天</strong> + 后期</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. 实用好物 -->
+  <div class="section">
+    <div class="section-title">🛍️ 8. SCA 出行实用好物</div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 必买</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>四脚拐杖</strong>（中期必备）</li>
+        <li><strong>轻便折叠轮椅</strong>（晚/长距离）</li>
+        <li><strong>减压坐垫</strong>（坐轮椅必装）</li>
+        <li><strong>防血栓袜</strong>（长途必穿）</li>
+        <li><strong>紧急呼叫手环</strong>（摔倒报警）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">🌟 推荐</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>带刹车的助行器</strong>（更稳）</li>
+        <li><strong>电动轮椅</strong>（长距离）</li>
+        <li><strong>买菜小拉车</strong>（购物）</li>
+        <li><strong>暖手宝</strong>（冬季出行）</li>
+        <li><strong>急救卡</strong>（挂脖子/手腕）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 出行 10 大危险动作（再强调）</div>
+    ① 路况复杂时开车/骑车（<strong>绝对禁止</strong>）<br>
+    ② 上下楼无扶手<br>
+    ③ 行走看手机/打电话<br>
+    ④ 光线昏暗处行走<br>
+    ⑤ 雨雪天出行<br>
+    ⑥ 戴耳机听音乐<br>
+    ⑦ 吃饭说话（呛咳）<br>
+    ⑧ 大口喝水（呛咳）<br>
+    ⑨ 吸烟/饮酒（刺激呼吸道）<br>
+    ⑩ 冬季不保暖
+  </div>
+
+  <div class="summary">
+    <h3>🚶 行 · 核心要点</h3>
+    <p>
+      ✅ <strong>出门前</strong>查 5 件事（天气/身体/目的地/同伴/应急）<br>
+      ✅ <strong>短距离</strong>步行（不超 1 公里 / 30 分钟）<br>
+      ✅ <strong>中期</strong>用拐杖 / 助行器<br>
+      ✅ <strong>后期</strong>用轮椅 + 必有人陪<br>
+      ✅ <strong>长途</strong>申请无障碍服务 + 防血栓袜<br>
+      ✅ <strong>购物</strong>优先网上下单（最安全）<br>
+      ✅ <strong>绝对禁止</strong>开车/骑车/摩托车
+    </p>
+  </div>
+
+  <div class="footer">
+    🚶 Mavis 整理 · SCA 行 · 出行购物交通指南<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

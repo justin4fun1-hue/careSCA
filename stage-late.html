@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c8553d">
+<title>🔴 后期 SCA 康复计划（坐轮椅 / 卧床）</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero { box-shadow: 0 2px 12px rgba(107, 155, 142, 0.18);
+  text-align: center;
+}
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; margin-bottom: 4px; line-height: 1; }
+.hero h1 { font-size: calc(16px * var(--fs-scale, 1)) !important; margin-bottom: 4px; font-weight: 800; }
+.hero p { color: #fecaca; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+.section-tag {
+  display: inline-block;
+  background: #fee2e2;
+  color: var(--primary-dark);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  margin-right: 4px;
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+.exercise-tag.time { background: #d4e4dd; color: #557a6f; }
+.exercise-tag.freq { background: #f0f7f3; color: #557a6f; }
+
+.daily-plan {
+  background: linear-gradient(135deg, #fbeae5 0%, #fee2e2 100%);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.daily-title {
+  font-size: calc(18px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  text-align: center;
+  margin-bottom: 14px;
+}
+.daily-item {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-left: 3px solid var(--primary);
+}
+.daily-time {
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 2px;
+}
+.daily-content {
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text);
+}
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.goal-box {
+  background: linear-gradient(135deg, #d4e4dd 0%, #bfdbfe 100%);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+.goal-label { font-weight: 800; color: #557a6f; margin-bottom: 4px; font-size: calc(14px * var(--fs-scale, 1)) !important; }
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #fecaca; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🔴 后期康复</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🦽</div>
+    <h1>后期 SCA 康复计划</h1>
+    <p>坐轮椅 / 卧床期<br>
+    <strong>尊严 + 舒适 + 防并发症</strong></p>
+  </div>
+
+  <div class="tip">
+    <strong>🔴 后期特点：</strong><br>
+    • 主要靠<strong>轮椅</strong>或<strong>卧床</strong><br>
+    • 大部分日常需<strong>他人帮助</strong><br>
+    • <strong>并发症</strong>是主要威胁：压疮、肺炎、血栓<br>
+    • 训练目的<strong>不再是"恢复"</strong>，而是<strong>维持尊严、减少痛苦</strong>
+  </div>
+
+  <div class="goal-box">
+    <div class="goal-label">🎯 后期康复 4 大目标</div>
+    ① <strong>防压疮</strong>（最常见致死并发症）<br>
+    ② <strong>防呛咳/吸入性肺炎</strong><br>
+    ③ <strong>维持部分自理</strong>（吃饭、说话）<br>
+    ④ <strong>心理支持</strong>（不放弃希望）
+  </div>
+
+  <!-- 每日安排 -->
+  <div class="daily-plan">
+    <div class="daily-title">📅 后期 · 每日安排（约 2-3 小时分散训练）</div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌅 早上 7:00 - 床上拉伸</div>
+      <div class="daily-content">卧床拉伸 15 分钟 · 4 部位</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌅 早上 8:00 - 早餐</div>
+      <div class="daily-content">半流食 · 防呛咳</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌅 上午 9:00 - 防压疮</div>
+      <div class="daily-content">翻身 / 减压 1 次</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌞 上午 10:00 - 上肢训练</div>
+      <div class="daily-content">手部活动 10 分钟</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌞 中午 12:00 - 午餐</div>
+      <div class="daily-content">细嚼慢咽 · 半卧位</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌞 下午 1:00 - 防压疮</div>
+      <div class="daily-content">翻身 / 减压 1 次</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌞 下午 2:00 - 坐起/活动</div>
+      <div class="daily-content">能坐就坐 30-60 分钟</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌞 下午 4:00 - 防压疮</div>
+      <div class="daily-content">翻身 / 减压 1 次</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌙 晚上 7:00 - 晚餐</div>
+      <div class="daily-content">细嚼慢咽</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌙 晚上 9:00 - 睡前放松</div>
+      <div class="daily-content">温水擦身 + 放松音乐</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌙 晚上 11:00 - 防压疮</div>
+      <div class="daily-content">翻身 1 次（夜间）</div>
+    </div>
+  </div>
+
+  <!-- 4 大核心 -->
+  <div class="section">
+    <div class="section-title">🛏️ 核心 1 · 防压疮（最重要）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">每 2 小时 1 次</span>
+      <span class="section-tag">生死攸关</span>
+    </div>
+
+    <div class="intro">
+      <strong>压疮</strong>是 SCA 后期最常见的<strong>致死并发症</strong>。<br>
+      1 个 3 期压疮 <strong>3 个月不愈</strong>，感染 → 败血症 → 死亡。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 1：翻身（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag freq">📅 每 2 小时</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>左侧卧 → 仰卧 → 右侧卧</strong>循环</li>
+        <li>每 2 小时<strong>必须翻一次</strong></li>
+        <li>夜间<strong>也要翻</strong>（可定闹钟）</li>
+        <li>用<strong>三角垫</strong>支撑身体</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 2：减压垫使用（必装）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 全天</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>气垫床 或 <strong>减压垫</strong>（必买！）</li>
+        <li>轮椅坐垫：<strong>凝胶垫</strong>或<strong>充气垫</strong></li>
+        <li>减少<strong>压迫</strong> = 防压疮</li>
+        <li>每天<strong>检查皮肤</strong>，发红就是信号</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 3：皮肤检查（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>重点检查：<strong>骶骨、髋部、足跟、肘部</strong></li>
+        <li>发红 = <strong>1 期压疮</strong>，立即减压</li>
+        <li>破损 = <strong>2 期</strong>，需医生</li>
+        <li>溃疡 = <strong>3-4 期</strong>，紧急</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🍵 核心 2 · 防呛咳（防肺炎）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">每餐注意</span>
+      <span class="section-tag">生死攸关</span>
+    </div>
+
+    <div class="intro">
+      <strong>吸入性肺炎</strong> = SCA 后期<strong>第 2 大死因</strong>。<br>
+      呛咳 → 食物进入肺 → 感染 → 肺炎 → 死亡。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 4：半卧位进食（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 30 分钟/餐</span>
+        <span class="exercise-tag freq">📅 三餐</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>把<strong>床头摇高 30-45°</strong>（有<strong>护理床</strong>，<strong>垫被</strong>也行）</li>
+          <li>进食时<strong>半躺半坐</strong></li>
+          <li>吃<strong>小口</strong>、<strong>慢</strong>、<strong>不说话</strong></li>
+          <li>吞咽完<strong>3 口再</strong>吃下一口</li>
+          <li>吃完<strong>保持半卧位 30 分钟</strong>，不<strong>马上平躺</strong>（防反流）</li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么必做</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li><strong>防咤咳</strong>，<strong>防吸入性肺炎</strong>（致命！）</li>
+          <li>平躺吃 = 食物<strong>进气管</strong>，<strong>重症危险</strong></li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 严重警示：</strong>后期口嘴咽<strong>咤咳</strong> = <strong>变肺炎</strong>。<strong>必 30° 以上</strong>，不<strong>平躺吃</strong>。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 5：食物选择</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 准备餐</span>
+        <span class="exercise-tag freq">📅 三餐</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>以<strong>半流食</strong>为主：粥、烂面、蒸蛋</li>
+        <li>避免：<strong>干硬、颗粒、黏性</strong>食物</li>
+        <li>喝水用<strong>防呛杯</strong>或<strong>增稠剂</strong></li>
+        <li>每口<strong>小量</strong>，充分咀嚼</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 6：吞咽训练（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag freq">📅 每天 2 次</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>空吞咽</strong> 10 次（练习吞咽动作）</li>
+        <li>舌头<strong>顶脸颊</strong> 各 5 次</li>
+        <li>咳嗽训练：<strong>深吸气 → 咳</strong>（排出误吸物）</li>
+        <li>保持<strong>吞咽肌群</strong>不萎缩</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✋ 核心 3 · 维持手部功能</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">每天 10 分钟</span>
+      <span class="section-tag">维持基本自理</span>
+    </div>
+
+    <div class="intro">
+      后期手部训练 = <strong>维持吃饭/按铃/拿手机</strong>的能力。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 7：握拳-松拳（简单）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐或<strong>床上半躺</strong>都行</li>
+          <li>手放胸前或被上</li>
+          <li>能<strong>动多少动多少</strong>，哪怕<strong>只动 1 指</strong>也行</li>
+          <li><strong>慢慢握</strong>（1-2 秒）→ <strong>保持 3 秒</strong> → <strong>慢慢张</strong>（2 秒）</li>
+          <li>重复 <strong>10-15 次</strong>，共 <strong>2 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么必做</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>后期<strong>防手完全挢</strong></li>
+          <li>哪怕 <strong>1 指能动</strong> = 变 变成<strong>帮助</strong>吃饭</li>
+          <li>不要<strong>放弃</strong>手部</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 8：手指对捏</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>挴指<strong>分别</strong>对捏<strong>食指</strong> → <strong>中指</strong> → <strong>无名指</strong> → <strong>小指</strong></li>
+          <li>挴指<strong>主动</strong>，他指被挴指<strong>碰到</strong>就行</li>
+          <li>每个手指 <strong>3-5 次</strong></li>
+          <li>辅助手可以帮<strong>扶住</strong>别的手指</li>
+          <li>共 <strong>3 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>练<strong>挴指-指</strong>精细控制</li>
+          <li>后期<strong>防挴指</strong>拢起（最易变<strong>不</strong>动的手指）</li>
+          <li>连动 <strong>手机/按钮</strong>都靠这个</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 9：自己吃饭（必做！）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 三餐</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用<strong>粗柄勺子</strong> + <strong>防洒碗</strong></li>
+        <li>用<strong>防呛杯</strong>喝水</li>
+        <li>尽量<strong>自己吃</strong>，不要喂</li>
+        <li>这是<strong>最后的尊严</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">💪 核心 4 · 床上/轮椅被动训练</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">每天 20 分钟</span>
+      <span class="section-tag">防关节僵硬</span>
+    </div>
+
+    <div class="intro">
+      后期自己动不了，<strong>需要家人帮助被动活动</strong>。<br>
+      不活动 → 关节僵硬 → 永远动不了。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 10：床上被动拉伸（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 20 分钟</span>
+        <span class="exercise-tag freq">📅 每天 2 次</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>脖子</strong>：轻轻转头（家人帮）</li>
+        <li><strong>肩膀</strong>：举起、放平（家人帮）</li>
+        <li><strong>手肘</strong>：弯曲、伸直（家人帮）</li>
+        <li><strong>手腕</strong>：上下活动（家人帮）</li>
+        <li><strong>髋部</strong>：弯曲、伸直（家人帮）</li>
+        <li><strong>膝盖</strong>：弯曲、伸直（家人帮）</li>
+        <li><strong>脚踝</strong>：勾脚、蹦脚（家人帮）</li>
+        <li>每个关节 <strong>10-20 次</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 11：坐位训练（能坐就坐）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 30-60 分钟</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>能坐<strong>绝不躺</strong></li>
+        <li>坐着看电视、聊天</li>
+        <li>坐直<strong>10-30 分钟</strong>休息</li>
+        <li>防止<strong>脊柱变形</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 心理 -->
+  <div class="section">
+    <div class="section-title">💬 心理支持（最重要）</div>
+    <div class="intro">
+      后期是<strong>心理最艰难</strong>的阶段。<br>
+      但<strong>希望 + 尊严 + 陪伴</strong>比药物更重要。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">💜 给病友的话</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>你不是负担</strong>，你是家人</li>
+        <li><strong>现在的你</strong>，依然值得被爱</li>
+        <li><strong>每一个早晨</strong>，都是新的礼物</li>
+        <li><strong>笑</strong>，是最好的药</li>
+        <li><strong>说不出口</strong>的话，可以写</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">💜 给家属的话</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>他/她<strong>不是"病人"</strong>，是<strong>家人</strong></li>
+        <li>他/她<strong>听得到</strong>，请正常说话</li>
+        <li>他/她<strong>需要尊严</strong>，不要当面讨论病情</li>
+        <li>他/她<strong>需要爱</strong>，多拥抱</li>
+        <li><strong>您也辛苦了</strong>，记得休息</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 后期最易出的事</div>
+    ① <strong>压疮</strong> → 感染 → 败血症<br>
+    ② <strong>呛咳</strong> → 吸入性肺炎<br>
+    ③ <strong>深静脉血栓</strong>（卧床太久）<br>
+    ④ <strong>抑郁/放弃</strong> → 不愿进食<br>
+    ⑤ <strong>跌倒</strong>（转移时）→ 骨折
+  </div>
+
+  <div class="summary">
+    <h3>🔴 后期 · 核心要点</h3>
+    <p>
+      ✅ <strong>防压疮</strong> = 每 2 小时翻身<br>
+      ✅ <strong>防呛咳</strong> = 半卧位 + 半流食<br>
+      ✅ <strong>维持手功能</strong> = 自己吃饭<br>
+      ✅ <strong>被动活动</strong> = 防关节僵硬<br>
+      ✅ <strong>心理支持</strong> = 最重要的"药"<br>
+      ✅ <strong>有尊严地活着</strong>
+    </p>
+  </div>
+
+  <div class="footer">
+    🔴 Mavis 整理 · 后期 SCA 康复计划 · 尊严<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

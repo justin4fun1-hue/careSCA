@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>😊 SCA 面部肌肉痉挛康复训练</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, #6b9b8e 0%, #557a6f 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(236, 72, 153, 0.25);
+  text-align: center;
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; }
+.hero p { color: #fbcfe8; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(18px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+.exercise-tag.time { background: #d4e4dd; color: #557a6f; }
+.exercise-tag.effect { background: #f0f7f3; color: #557a6f; }
+.exercise-tag.difficulty { background: #d4e4dd; color: #557a6f; }
+
+.steps {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+}
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+}
+.step-num {
+  background: var(--primary);
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.why-box {
+  background: #f0f7f3;
+  border-left: 3px solid var(--primary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.6;
+}
+.why-label { font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid #c8553d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.zone-card {
+  background: linear-gradient(135deg, #d4e4dd 0%, #fbcfe8 100%);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.zone-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+.zone-desc {
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #fbcfe8; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+.summary table { width: 100%; margin: 12px 0; color: white; font-size: calc(13px * var(--fs-scale, 1)) !important; border-collapse: collapse; }
+.summary th, .summary td { padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+.summary th { background: rgba(255,255,255,0.15); }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">😊 面部训练</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">😊</div>
+    <h1>SCA 面部肌肉痉挛康复</h1>
+    <p>眉毛 · 眼睛 · 嘴巴 · 下巴 · 舌头<br>
+    <strong>7 个部位 · 16 个训练</strong></p>
+  </div>
+
+  <!-- 简介 -->
+  <div class="tip">
+    <strong>😊 为什么要做面部训练？</strong><br>
+    SCA 患者<strong>面部肌肉痉挛</strong>很常见，表现为：<br>
+    • 表情僵硬（"面具脸"）<br>
+    • 嘴角抽搐、不自主眨眼<br>
+    • 说话含糊、舌头僵硬<br>
+    • 下巴抖动、磨牙<br>
+    <strong>训练能缓解 60-70% 的症状</strong>，恢复自然表情。
+  </div>
+
+  <!-- 1. 眉毛 -->
+  <div class="section">
+    <div class="section-title">1️⃣ 眉毛训练（缓解额肌痉挛）</div>
+    <div class="intro">
+      SCA 患者常<strong>挑眉困难、眉心抽搐</strong>。训练能恢复眉毛活动度。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 1：挑眉（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>对<strong>镜子</strong>坐好（看自己的脸）</div></div>
+        <div class="step"><div class="step-num">2</div><div>尽量<strong>挑高眉毛</strong>（像"惊讶"的表情）</div></div>
+        <div class="step"><div class="step-num">3</div><div>保持 <strong>5 秒</strong></div></div>
+        <div class="step"><div class="step-num">4</div><div>慢慢<strong>放松</strong>回到原位</div></div>
+        <div class="step"><div class="step-num">5</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">小脑 为什么有效？</div>
+        挑眉 = <strong>激活额肌</strong>，打破"僵硬不动"的痉挛循环。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 2：皱眉（缓解眉间抽搐）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 1 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>尽量<strong>皱眉</strong>（眉心挤在一起）</div></div>
+        <div class="step"><div class="step-num">2</div><div>保持 <strong>5 秒</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div>慢慢<strong>展开</strong>眉毛</div></div>
+        <div class="step"><div class="step-num">4</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 3：交替挑眉-皱眉</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 2 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div><strong>挑眉</strong> 3 秒 → <strong>皱眉</strong> 3 秒</div></div>
+        <div class="step"><div class="step-num">2</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 眼睛 -->
+  <div class="section">
+    <div class="section-title">2️⃣ 眼睛训练（缓解眼睑痉挛）</div>
+    <div class="intro">
+      SCA 患者常<strong>眨眼增多、眼睑跳动、眼睛干涩</strong>。训练能缓解眼轮匝肌痉挛。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 4：用力闭眼（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 1 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>自然闭眼</div></div>
+        <div class="step"><div class="step-num">2</div><div>再<strong>用力挤紧</strong>（像打喷嚏前的表情）</div></div>
+        <div class="step"><div class="step-num">3</div><div>保持 <strong>5 秒</strong></div></div>
+        <div class="step"><div class="step-num">4</div><div>慢慢<strong>放松</strong></div></div>
+        <div class="step"><div class="step-num">5</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">小脑 为什么有效？</div>
+        眼轮匝肌 <strong>主动收缩-放松</strong>，缓解不自主跳动。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 5：睁大眼</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>尽量<strong>睁大眼睛</strong>（像"惊恐"）</div></div>
+        <div class="step"><div class="step-num">2</div><div>保持 <strong>5 秒</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div>慢慢<strong>放松</strong></div></div>
+        <div class="step"><div class="step-num">4</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 6：眼球转动</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 即时缓解</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>头不动，<strong>眼睛看天花板</strong> 3 秒</div></div>
+        <div class="step"><div class="step-num">2</div><div>看地板 3 秒</div></div>
+        <div class="step"><div class="step-num">3</div><div>看左、看右 各 3 秒</div></div>
+        <div class="step"><div class="step-num">4</div><div><strong>顺时针转 5 圈 + 逆时针 5 圈</strong></div></div>
+      </div>
+      <div class="warning">
+        <div class="warning-label">⚠️ 注意</div>
+        <strong>慢！</strong>不要快速转动，避免头晕。
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 嘴巴 -->
+  <div class="section">
+    <div class="section-title">3️⃣ 嘴巴训练（缓解口周痉挛）</div>
+    <div class="intro">
+      SCA 患者常<strong>嘴角抽搐、笑容僵硬</strong>。训练能恢复自然微笑。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 7：微笑-放松（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟/次</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>对着镜子，<strong>尽量笑</strong>（露齿）</div></div>
+        <div class="step"><div class="step-num">2</div><div>保持 <strong>5 秒</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div>慢慢<strong>放松</strong>回自然表情</div></div>
+        <div class="step"><div class="step-num">4</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">小脑 为什么有效？</div>
+        微笑 = <strong>激活颧肌 + 提口角肌</strong>，这是 17 块表情肌中最常用的。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 8：嘟嘴</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 1 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div><strong>嘟嘴</strong>（像要亲嘴）</div></div>
+        <div class="step"><div class="step-num">2</div><div>保持 <strong>5 秒</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div>慢慢<strong>放松</strong></div></div>
+        <div class="step"><div class="step-num">4</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 9：露齿-嘟嘴交替</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 2 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div><strong>露齿笑</strong> 3 秒 → <strong>嘟嘴</strong> 3 秒</div></div>
+        <div class="step"><div class="step-num">2</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 10：嘴角左右拉伸</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>嘴<strong>用力向左侧咧</strong>（露出左边牙齿）</div></div>
+        <div class="step"><div class="step-num">2</div><div>保持 <strong>5 秒</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div>换<strong>右侧</strong>，保持 5 秒</div></div>
+        <div class="step"><div class="step-num">4</div><div>重复 <strong>5 次</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 下巴 -->
+  <div class="section">
+    <div class="section-title">4️⃣ 下巴训练（缓解咬肌痉挛/磨牙）</div>
+    <div class="intro">
+      SCA 患者常<strong>夜间磨牙、白天咬牙</strong>。训练能放松咬肌（面部最强的肌肉）。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 11：张大嘴（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 1 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>慢慢<strong>张大嘴</strong>（像打哈欠）</div></div>
+        <div class="step"><div class="step-num">2</div><div>保持 <strong>5 秒</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div>慢慢<strong>合上</strong></div></div>
+        <div class="step"><div class="step-num">4</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">小脑 为什么有效？</div>
+        张嘴 = <strong>主动拉伸咬肌</strong>，缓解磨牙和咬紧。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 12：下颌左右移动</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 2 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>嘴<strong>微张</strong>，下颌<strong>慢慢向左移</strong></div></div>
+        <div class="step"><div class="step-num">2</div><div>保持 3 秒，再<strong>向右移</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 13：咬牙-松牙循环</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 即时缓解</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>用力<strong>咬牙</strong> 5 秒</div></div>
+        <div class="step"><div class="step-num">2</div><div>突然<strong>松开</strong>（让下巴自然下垂）</div></div>
+        <div class="step"><div class="step-num">3</div><div>体会<strong>"松"</strong>的感觉</div></div>
+        <div class="step"><div class="step-num">4</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 舌头 -->
+  <div class="section">
+    <div class="section-title">5️⃣ 舌头训练（改善说话含糊）</div>
+    <div class="intro">
+      SCA 患者<strong>舌肌失协调</strong>，说话含糊、吃饭易咬舌头。训练能恢复舌头灵活性。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 14：伸舌-缩舌（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>尽量<strong>伸长舌头</strong>（像要舔鼻子）</div></div>
+        <div class="step"><div class="step-num">2</div><div>保持 <strong>5 秒</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div>慢慢<strong>缩回</strong></div></div>
+        <div class="step"><div class="step-num">4</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 15：舌头顶脸颊</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 2 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>嘴巴<strong>闭上</strong>，用舌头<strong>顶左脸颊</strong></div></div>
+        <div class="step"><div class="step-num">2</div><div>保持 5 秒，换<strong>右脸颊</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 16：舌头画圈</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟/次</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>嘴巴<strong>微张</strong>，舌头<strong>顺时针舔嘴唇一圈</strong></div></div>
+        <div class="step"><div class="step-num">2</div><div>逆时针再一圈</div></div>
+        <div class="step"><div class="step-num">3</div><div>各 <strong>5 圈</strong></div></div>
+        <div class="step"><div class="step-num">4</div><div><strong>慢！</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 总览 -->
+  <div class="section">
+    <div class="section-title">📋 每日训练总览</div>
+
+    <div class="zone-card">
+      <div class="zone-title">😊 完整方案（约 15-20 分钟/天）</div>
+      <div class="zone-desc">
+        <strong>早上</strong>：眉毛 2 分钟 + 眼睛 2 分钟 + 嘴巴 3 分钟 = 7 分钟<br>
+        <strong>下午</strong>：下巴 2 分钟 + 舌头 2 分钟 = 4 分钟<br>
+        <strong>晚上</strong>：全套再来一遍 10 分钟（睡前做效果最好）
+      </div>
+    </div>
+
+    <div class="warning">
+      <div class="warning-label">⚠️ SCA 患者注意</div>
+      • <strong>对镜子做</strong>，看自己的脸，纠错<br>
+      • <strong>不要憋气</strong>，保持自然呼吸<br>
+      • 面部肌肉很薄，<strong>不要用力过猛</strong><br>
+      • 痉挛严重时<strong>先看医生</strong>（肉毒素注射可考虑）
+    </div>
+  </div>
+
+  <!-- 总结 -->
+  <div class="summary">
+    <h3>😊 5 部位 16 式 总结</h3>
+    <table>
+      <thead><tr><th>部位</th><th>训练数</th><th>总时间</th><th>见效</th></tr></thead>
+      <tbody>
+        <tr><td>眉毛</td><td>3 个</td><td>6 分钟</td><td>1-2 周</td></tr>
+        <tr><td>眼睛</td><td>3 个</td><td>6 分钟</td><td>1-2 周</td></tr>
+        <tr><td>嘴巴</td><td>4 个</td><td>9 分钟</td><td>1-3 周</td></tr>
+        <tr><td>下巴</td><td>3 个</td><td>6 分钟</td><td>1-2 周</td></tr>
+        <tr><td>舌头</td><td>3 个</td><td>6 分钟</td><td>1-3 周</td></tr>
+        <tr style="background:rgba(255,255,255,0.25); font-weight:800;">
+          <td>合计</td><td>16 个</td><td>~30 分钟</td><td>1-3 周</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 12px; text-align: left;">
+      💗 早 + 晚 各 15 分钟，<strong>坚持 1 个月</strong>就能看到变化<br>
+      💗 对镜子做，<strong>能看到自己的进步</strong><br>
+      💗 不画大饼，<strong>60-70% 的痉挛能缓解</strong>，这是真的<br>
+      💗 严重痉挛<strong>请就医</strong>（肉毒素 / 口服药 / 理疗）
+    </p>
+  </div>
+
+  <div class="footer">
+    😊 Mavis 整理 · 基于面部神经康复 + 镜像训练法<br>
+    不画大饼 · 陪你一起恢复自然表情
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

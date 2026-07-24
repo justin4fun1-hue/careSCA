@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🫁 SCA 呼吸训练</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, #6b9b8e 0%, #557a6f 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(20, 184, 166, 0.25);
+  text-align: center;
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; }
+.hero p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+.exercise-tag.time { background: #d4e4dd; color: #557a6f; }
+.exercise-tag.effect { background: #f0f7f3; color: #557a6f; }
+.exercise-tag.difficulty { background: #d4e4dd; color: #557a6f; }
+
+.steps {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+}
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+}
+.step-num {
+  background: var(--primary);
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.why-box {
+  background: #f0f7f3;
+  border-left: 3px solid var(--primary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.6;
+}
+.why-label { font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid #c8553d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🫁 呼吸训练</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🫁💨</div>
+    <h1>SCA 呼吸训练</h1>
+    <p>改善<strong>呼吸协调</strong> · <strong>说话气力</strong> · <strong>抗焦虑</strong><br>
+    小脑萎缩 → 呼吸肌也<strong>失调</strong></p>
+  </div>
+
+  <div class="tip">
+    <strong>🫁 SCA 患者呼吸问题：</strong><br>
+    • <strong>呼吸肌失调</strong>（膈肌、肋间肌）<br>
+    • <strong>说话气短</strong>（构音障碍的根源之一）<br>
+    • <strong>睡眠呼吸暂停</strong>（打鼾）<br>
+    • <strong>容易焦虑</strong> → 呼吸浅 → 加重失衡<br>
+    呼吸训练 = <strong>改善所有</strong>。
+  </div>
+
+  <!-- 1. 基础呼吸 -->
+  <div class="section">
+    <div class="section-title">🌬️ 1. 基础呼吸（先学会）</div>
+
+    <div class="intro">
+      正常呼吸 = <strong>腹式呼吸</strong>（不是胸式）。<br>
+      SCA 患者多用<strong>胸式呼吸</strong> = 浅而快 = 不好。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">✅ 腹式呼吸（必学）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 即时</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div><strong>坐或躺</strong>舒服姿势</div></div>
+        <div class="step"><div class="step-num">2</div><div>一只手<strong>放胸口</strong>，一只手<strong>放腹部</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div><strong>用鼻子慢慢吸气</strong>（腹部鼓起，胸口不动）</div></div>
+        <div class="step"><div class="step-num">4</div><div>吸满<strong>屏气 2 秒</strong></div></div>
+        <div class="step"><div class="step-num">5</div><div><strong>缩唇慢慢呼气</strong>（腹部收缩，吸 2 倍时间）</div></div>
+        <div class="step"><div class="step-num">6</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">小脑 为什么有效？</div>
+        腹式呼吸 = <strong>激活副交感神经</strong>。<br>
+        副交感激活 → 全身放松 → 痉挛减轻 → 焦虑缓解。
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 经典呼吸法 -->
+  <div class="section">
+    <div class="section-title">💨 2. 经典呼吸法（4 大方法）</div>
+
+    <div class="exercise">
+      <div class="exercise-title">方法 1：4-7-8 呼吸（必学）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 即时助眠</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>闭嘴</strong>，用鼻<strong>吸气 4 秒</strong></li>
+        <li><strong>憋气 7 秒</strong></li>
+        <li><strong>嘴呼气 8 秒</strong>（发出"呼"声）</li>
+        <li>重复 <strong>4 轮</strong></li>
+        <li>这是<strong>助眠经典</strong>，30 秒入睡</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">方法 2：方块呼吸（4-4-4-4）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 抗焦虑</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>想象一个<strong>正方形</strong></li>
+        <li>4 边各 <strong>4 秒</strong></li>
+        <li>第 1 边：<strong>吸气 4 秒</strong></li>
+        <li>第 2 边：<strong>屏气 4 秒</strong></li>
+        <li>第 3 边：<strong>呼气 4 秒</strong></li>
+        <li>第 4 边：<strong>屏气 4 秒</strong></li>
+        <li>重复 <strong>5 轮</strong></li>
+        <li>这是<strong>美军抗焦虑呼吸法</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">方法 3：缩唇呼吸（必学）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 改善气短</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用鼻<strong>吸气 2 秒</strong></li>
+        <li>像<strong>吹蜡烛</strong>一样<strong>缩唇呼气</strong> 4 秒</li>
+        <li>重复 <strong>10 次</strong></li>
+        <li>这是<strong>COPD 经典</strong>，也适合 SCA</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">方法 4：深呼吸 3-3-3</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>鼻<strong>吸气 3 秒</strong></li>
+        <li><strong>屏气 3 秒</strong></li>
+        <li><strong>呼气 3 秒</strong></li>
+        <li>重复 <strong>10 次</strong></li>
+        <li>最简单，<strong>随时都能做</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. 呼吸肌训练 -->
+  <div class="section">
+    <div class="section-title">💪 3. 呼吸肌训练</div>
+
+    <div class="intro">
+      呼吸 = <strong>膈肌 + 肋间肌 + 腹肌</strong>。<br>
+      这些肌肉也需要训练。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 1：吹气球（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用<strong>气球</strong>（不是吹哨）</li>
+        <li>尽量<strong>吹大</strong></li>
+        <li>每次 <strong>10 口</strong></li>
+        <li>每天 <strong>3 次</strong></li>
+        <li>这是<strong>呼吸肌训练经典</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 2：吹蜡烛</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>点<strong> 1 根蜡烛</strong>（安全起见用小的）</li>
+          <li>坐桌子边，<strong>距离 30 cm</strong></li>
+          <li><strong>缩唇</strong>（拢嘴成吹哨状）</li>
+          <li>慢慢<strong>吹</strong>，让<strong>火焰倾斜</strong>，但<strong>不吹灭</strong></li>
+          <li>维持 <strong>5-10 秒</strong>，休息</li>
+          <li>重复 <strong>10-15 次</strong>，共 <strong>3 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>练<strong>缩唇呼吸</strong>（COPD 经典康复动作）</li>
+          <li>练<strong>控制呼气</strong>= 不发喘、说话能控调</li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 注意：</strong><strong>远离窗帘、纸张</strong>。头晕<strong>立即停</strong>。老人/严重肺病<strong>不点</strong>火，改用纸片/轻羽毛。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 3：吹哨子</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>买一个<strong>哨子</strong>（要用力吹的）</li>
+        <li>每天吹 <strong>10 次</strong></li>
+        <li>训练<strong>呼气肌</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. 说话呼吸 -->
+  <div class="section">
+    <div class="section-title">🗣️ 4. 说话呼吸（构音基础）</div>
+
+    <div class="intro">
+      SCA 患者<strong>说话气短</strong>。<br>
+      说话需要<strong>足够的气流</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 4：长音训练（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>深吸一口气</li>
+        <li><strong>持续发"啊——"</strong></li>
+        <li>尽量<strong>长</strong>（目标 15 秒）</li>
+        <li>每天 <strong>10 次</strong></li>
+        <li>这是<strong>增加肺活量</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 5：数数练习</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>深吸气</li>
+        <li>从 <strong>1 数到 20</strong>，一口气</li>
+        <li>逐渐增加到 <strong>30、40</strong></li>
+        <li>每天 <strong>5 次</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. 抗焦虑呼吸 -->
+  <div class="section">
+    <div class="section-title">🧘 5. 抗焦虑呼吸</div>
+
+    <div class="intro">
+      SCA 患者<strong>焦虑</strong>常见。<br>
+      焦虑 → 呼吸浅 → 失衡加重 → 更焦虑。<br>
+      <strong>打破循环</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 6：焦虑时急救（必学）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 1 分钟</span>
+        <span class="exercise-tag effect">📈 即时</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>感到<strong>焦虑、心跳快</strong>时</li>
+        <li>立刻<strong>停下</strong>当前活动</li>
+        <li>做 <strong>4-7-8 呼吸</strong> 4 轮</li>
+        <li>约 1 分钟<strong>缓解</strong></li>
+        <li>这是<strong>救命技能</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 呼吸 + 动作 -->
+  <div class="section">
+    <div class="section-title">🤸 6. 呼吸 + 动作联合</div>
+
+    <div class="intro">
+      <strong>用力时呼气</strong>，<strong>放松时吸气</strong>。<br>
+      这是<strong>核心原则</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 1：走路呼吸</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>迈步时<strong>呼气</strong></li>
+        <li>收步时<strong>吸气</strong></li>
+        <li>节奏：<strong>吸-呼-吸-呼</strong></li>
+        <li>不要<strong>憋气走路</strong>（易累）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 2：起身呼吸</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>起身时呼气</strong>（用力）</li>
+        <li><strong>坐下时吸气</strong>（放松）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 3：用力时呼气</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>搬东西</strong>时呼气</li>
+        <li><strong>推椅子</strong>时呼气</li>
+        <li>绝对<strong>不憋气用力</strong>（易头晕、血压突高）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 注意</div>
+    • 严重<strong>心肺疾病</strong> → 先咨询医生<br>
+    • <strong>不憋气</strong>用力（防晕倒）<br>
+    • 头晕 → <strong>立即停下</strong>呼吸训练<br>
+    • <strong>打鼾严重</strong> → 查睡眠呼吸暂停
+  </div>
+
+  <div class="summary">
+    <h3>🫁 呼吸训练 · 核心要点</h3>
+    <p>
+      ✅ <strong>腹式呼吸</strong> = 基础（必学）<br>
+      ✅ <strong>4-7-8 呼吸</strong> = 助眠 + 抗焦虑（30 秒入睡）<br>
+      ✅ <strong>吹气球</strong> = 练呼吸肌<br>
+      ✅ <strong>长音训练</strong> = 改善说话气短<br>
+      ✅ <strong>用力时呼气</strong> = 防头晕<br>
+      ✅ <strong>焦虑时</strong> 4-7-8 呼吸急救
+    </p>
+  </div>
+
+  <div class="footer">
+    🫁 Mavis 整理 · SCA 呼吸训练<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

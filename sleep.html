@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🌙 SCA 睡眠指南 · 睡好是康复的一半</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --green: #88b09a;
+  --orange: #d9986a;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(180deg, var(--bg-1) 0%, #fff 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--bg-2) 0%, var(--primary-soft) 50%, #e0e8ec 100%);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  border: 1px solid var(--primary-soft);
+}
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; margin-bottom: 4px; line-height: 1; }
+.hero h1 { font-size: calc(16px * var(--fs-scale, 1)) !important; margin-bottom: 4px; font-weight: 800; color: var(--primary-dark); }
+.hero p { color: #2d2a26 !important; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, var(--primary-soft) 0%, #e0e8ec 100%);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text);
+  line-height: 1.7;
+}
+.tip strong { color: var(--primary-dark); }
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  font-size: calc(14px * var(--fs-scale, 1)) !important;
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+.section-tag {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  margin-right: 4px;
+  font-weight: 600;
+}
+
+.intro {
+  background: #f9fafb;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(14px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+
+.steps {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+}
+
+.warning {
+  background: #fef2f2;
+  border-left: 4px solid #ef4444;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #991b1b;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #e0e8ec; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+/* 字体调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🌙 睡眠</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🌙😴</div>
+    <h1>SCA 睡眠指南</h1>
+    <p>睡好 = 全身修复 · <strong>7-8 小时</strong>是底线</p>
+  </div>
+
+  <div class="tip">
+    <strong>🌙 SCA 为什么睡不好：</strong><br>
+    • 夜间<strong>抽筋</strong>醒 · 夜间<strong>呛咳</strong>醒 · 夜间<strong>头晕</strong><br>
+    • 睡不好 → 第二天<strong>痉挛加重</strong> · <strong>共济失调</strong>加重<br>
+    • 长期睡不好 → <strong>抑郁</strong> · <strong>免疫力下降</strong>
+  </div>
+
+  <!-- 1. 睡眠卫生 8 条 -->
+  <div class="section">
+    <div class="section-title">⭐ 1. 睡眠卫生 8 条（必做）</div>
+    <div class="intro">
+      睡眠卫生 = <strong>养成习惯</strong>，比任何药都管用。
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">⭐ 睡眠卫生 8 条</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>① <strong>固定时间</strong>睡 + 固定时间起（每天 ±30 分钟）</li>
+        <li>② 卧室<strong>只用来睡觉</strong>（不看电视、不工作）</li>
+        <li>③ 卧室<strong>温度 22-26℃</strong>（凉爽易入睡）</li>
+        <li>④ 卧室<strong>黑暗</strong>（遮光窗帘，眼罩）</li>
+        <li>⑤ 卧室<strong>安静</strong>（耳塞/白噪音机）</li>
+        <li>⑥ 睡前 1 小时<strong>不看手机</strong>（蓝光影响褪黑素）</li>
+        <li>⑦ 睡前 4 小时<strong>不喝咖啡/浓茶</strong></li>
+        <li>⑧ 睡前 2 小时<strong>不大量饮水</strong>（防夜尿）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. 床椅选择 -->
+  <div class="section">
+    <div class="section-title">🛏️ 2. 床、椅、枕选择</div>
+    <div class="intro">
+      床 = <strong>8 小时</strong>用，不能将就。
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">床垫（必看）</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>硬度<strong>中等</strong>（软硬度能撑腰）</li>
+        <li><strong>不塌陷</strong>（每年检查，塌了必换）</li>
+        <li>高矮：坐在床边<strong>脚能平放地面</strong></li>
+        <li>推荐：<strong>椰棕</strong>或<strong>乳胶</strong></li>
+        <li>价格：800-3000 元</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">枕头</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>高度：<strong>贴合颈椎曲线</strong>（不是越高越好）</li>
+        <li>侧卧：枕头<strong>与肩同宽</strong></li>
+        <li>仰卧：枕头<strong>压缩后 8-10 cm</strong></li>
+        <li>材料：<strong>记忆棉</strong>（贴合最好）</li>
+        <li>每 1-2 年换一次（细菌累积）</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">床高（防摔）</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>坐床边，<strong>脚平放地面 + 膝成 90°</strong></li>
+        <li>床太高 → 坐下时<strong>悬空</strong>，摔</li>
+        <li>床太低 → 起身<strong>费力</strong>，腰肌伤</li>
+        <li>床头<strong>能摇起来</strong>更好（晚期呛咳要半卧）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. 睡眠姿势 -->
+  <div class="section">
+    <div class="section-title">😴 3. 睡眠姿势</div>
+    <div class="exercise">
+      <div class="exercise-title">⭐ 推荐姿势</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>仰卧</strong>：枕头不要太高，<strong>脖子中立位</strong></li>
+        <li><strong>侧卧</strong>：<strong>膝盖间夹枕头</strong>（防腰痛）+ 上方手臂垫枕头</li>
+        <li>两腿间<strong>夹小枕</strong>（防髋关节痛）</li>
+        <li>颈部<strong>有支撑</strong>（枕头贴合颈椎）</li>
+        <li>床垫<strong>不塌陷</strong></li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">不推荐</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>俯卧</strong>：压迫胸腹，<strong>呼吸困难</strong></li>
+        <li>蜷成球：<strong>腰肌劳损</strong></li>
+        <li>高枕：颈椎<strong>反弓</strong></li>
+        <li>无枕：颈椎<strong>侧弯</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. 睡前放松 -->
+  <div class="section">
+    <div class="section-title">🌿 4. 睡前放松训练</div>
+    <div class="intro">
+      睡前 30 分钟的<strong>放松仪式</strong>，比药管用。
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">⭐ 4-7-8 呼吸（必学）</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>鼻<strong>吸气 4 秒</strong></li>
+        <li>屏住 <strong>7 秒</strong></li>
+        <li>嘴<strong>呼气 8 秒</strong></li>
+        <li>重复 <strong>4-6 次</strong></li>
+        <li>激活<strong>副交感神经</strong>，10 分钟内困</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">⭐ 助眠 5 招</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>温水泡脚</strong> 10 分钟（防夜间抽筋 + 暖身）</li>
+        <li><strong>全身拉伸</strong> 10 分钟（详见痉挛训练）</li>
+        <li><strong>听轻音乐/白噪音</strong>（雨声、海浪）</li>
+        <li><strong>渐进式肌肉放松</strong>（PMR，全身收紧-放松）</li>
+        <li><strong>芳香</strong>（薰衣草、洋甘菊）</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">不推荐</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>看手机（蓝光）</li>
+        <li>看紧张视频（兴奋睡不着）</li>
+        <li>喝酒（看似睡着，实则浅睡）</li>
+        <li>剧烈运动（睡前 3 小时内）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. 夜起防摔 -->
+  <div class="section">
+    <div class="section-title">🚶 5. 夜起防摔（关键！）</div>
+    <div class="intro">
+      SCA 患者<strong>夜起摔倒</strong>是<strong>高危</strong>场景——睡意朦胧 + 起身性低血压 + 黑暗中看不清。
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">⭐ 起床 3-3-3 法则（必做）</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>醒后<strong>躺 3 分钟</strong>（让血压稳）</li>
+        <li><strong>坐 3 分钟</strong>（再让血压稳）</li>
+        <li><strong>站 3 分钟</strong>（再走动）</li>
+        <li>起来时<strong>先扶床</strong>，再扶墙</li>
+        <li><strong>不急</strong>——起来太急会头晕摔倒</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">卧室到厕所的安全改造</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>床到厕所路线<strong>清空障碍</strong></li>
+        <li><strong>夜灯</strong>必备（脚底灯/感应灯）</li>
+        <li>床边<strong>有扶手</strong>（起身用）</li>
+        <li>床边<strong>有尿壶</strong>（晚期/夜尿多）</li>
+        <li><strong>不穿袜子</strong>（防滑），穿<strong>防滑拖鞋</strong></li>
+        <li>地板<strong>不堆东西</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 睡眠问题处理 -->
+  <div class="section">
+    <div class="section-title">⚠️ 6. 常见睡眠问题处理</div>
+    <div class="exercise">
+      <div class="exercise-title">夜间抽筋（最常见）</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>原因：白天疲劳 + 缺镁 + 缺钙</li>
+        <li>处理：<strong>立刻脚背勾向自己</strong>（拉小腿）</li>
+        <li>不要<strong>脚尖下压</strong>（会更抽）</li>
+        <li>起身<strong>走动 1-2 分钟</strong></li>
+        <li>预防：睡前泡脚 + 拉伸 + 补镁</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">夜间呛咳</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>原因：胃食管反流 + 吞咽减弱</li>
+        <li>处理：<strong>半卧位</strong>睡眠</li>
+        <li>床头<strong>垫高 15-20 cm</strong></li>
+        <li>睡前 2 小时<strong>不吃饭</strong></li>
+        <li>严重 → 看消化科</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">夜间头晕</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>原因：起身性低血压 + 前庭失调</li>
+        <li>处理：<strong>3-3-3 法则</strong></li>
+        <li>床前<strong>站稳再走</strong></li>
+        <li>多喝水（防低血压）</li>
+        <li>频繁 → 看医生</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">失眠（入睡难）</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>固定时间起床（<strong>哪怕没睡好</strong>）</li>
+        <li>白天<strong>不补觉</strong>（加重失眠）</li>
+        <li>不看手机</li>
+        <li>床上只睡觉</li>
+        <li>持续 2 周以上 → 看睡眠门诊</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">白天嗜睡</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>可能：睡眠呼吸暂停（打鼾）</li>
+        <li>或：抑郁</li>
+        <li>或：药物副作用</li>
+        <li><strong>看医生</strong>，查清楚原因</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. 床椅周边 -->
+  <div class="section">
+    <div class="section-title">🛌 7. 床椅周边必备</div>
+    <div class="exercise">
+      <div class="exercise-title">⭐ 床头必备 5 样</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>床头灯</strong>（不用下床能开关）</li>
+        <li><strong>水杯</strong>（温水，避免起夜脱水）</li>
+        <li><strong>手机</strong>（紧急呼叫）</li>
+        <li><strong>呼叫器</strong>（独居必备）</li>
+        <li><strong>小夜灯</strong>（起床防摔）</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <div class="exercise-title">床边扶手（推荐）</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>起身时<strong>有东西抓</strong></li>
+        <li>床垫下<strong>塞入式</strong>，不占空间</li>
+        <li>高度：<strong>比床垫高 30-40 cm</strong></li>
+        <li>价格：100-300 元</li>
+        <li>中期后<strong>必装</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 睡眠安全警示</div>
+    • <strong>夜起必开灯</strong>（黑灯摔倒率 +300%）<br>
+    • 床高<strong>不超过膝盖</strong>（不然坐不下去）<br>
+    • <strong>床边不堆杂物</strong>（摔倒阻挡）<br>
+    • 卧室<strong>不反锁</strong>（紧急时家人能进）<br>
+    • <strong>不穿袜子</strong>走夜路（容易滑）
+  </div>
+
+  <div class="summary">
+    <h3>🌙 睡眠 · 核心要点</h3>
+    <p>
+      ✅ <strong>睡眠卫生 8 条</strong> = 习惯（最重要）<br>
+      ✅ <strong>床垫枕头</strong> 选对 = 8 小时不受罪<br>
+      ✅ <strong>睡前放松</strong> = 4-7-8 呼吸 + 拉伸<br>
+      ✅ <strong>夜起 3-3-3</strong> = 防摔关键<br>
+      ✅ <strong>夜间抽筋</strong> = 脚背勾向自己<br>
+      ✅ <strong>床头必备</strong> = 灯 + 水 + 手机 + 呼叫器
+    </p>
+  </div>
+
+  <div class="footer">
+    🌙 Mavis 整理 · SCA 睡眠指南<br>
+    SCA-patient Self-management System · 不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

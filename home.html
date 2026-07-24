@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🏠 SCA 居家环境指南</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, #6b9b8e 0%, #557a6f 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(14, 165, 233, 0.25);
+  text-align: center;
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; }
+.hero p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+.section-tag {
+  display: inline-block;
+  background: #d4e4dd;
+  color: var(--primary-dark);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  margin-right: 4px;
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid #c8553d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🏠 住</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🏠🛏️</div>
+    <h1>居家环境 · 安全改造指南</h1>
+    <p>SCA 患者<strong>居家环境</strong> · <strong>睡眠</strong> · <strong>浴室</strong> · <strong>安全改造</strong><br>
+    摔倒高发地 = <strong>家</strong>，改造 = 救命</p>
+  </div>
+
+  <div class="tip">
+    <strong>🏠 SCA 摔倒统计：</strong><br>
+    SCA 患者<strong>50% 的摔倒发生在家中</strong>。<br>
+    居家改造 = <strong>最有效</strong>的预防。
+  </div>
+
+  <!-- 1. 全屋改造 -->
+  <div class="section">
+    <div class="section-title">🏠 1. 全屋改造（必做）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">减少 70% 摔倒</span>
+    </div>
+
+    <div class="intro">
+      SCA 患者<strong>家里最危险</strong>。<br>
+      一项改造 = 减少 70% 摔倒风险。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 必装：扶手</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>走廊<strong>必装扶手</strong>（双向）</li>
+        <li>楼梯<strong>必装扶手</strong>（双向）</li>
+        <li>卫生间<strong>必装扶手</strong>（淋浴 + 马桶边）</li>
+        <li>床边<strong>必装扶手</strong>（起床用）</li>
+        <li>扶手高度：<strong>腰部高度</strong>（约 80-90 cm）</li>
+        <li>每根 <strong>50-200 元</strong>，性价比超高</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 必装：地面防滑</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>地面<strong>贴防滑条</strong></li>
+        <li>浴室<strong>防滑垫</strong>（必铺）</li>
+        <li><strong>移除地毯</strong>（防绊倒）</li>
+        <li>电线<strong>收起来</strong>（不绊脚）</li>
+        <li>地面<strong>不堆东西</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 必装：灯光</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>走廊<strong>夜灯</strong>（必装）</li>
+        <li>床边<strong>小夜灯</strong>（起床用）</li>
+        <li>卫生间<strong>夜灯</strong></li>
+        <li>楼梯<strong>双控开关</strong>（上下都能开）</li>
+        <li>开关<strong>伸手够得到</strong>的高度</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 移除障碍</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>门槛<strong>全部移除</strong>（或改为斜坡）</li>
+        <li>家具<strong>贴墙</strong>（中间留宽过道）</li>
+        <li>过道<strong>宽 1 米以上</strong>（轮椅能过）</li>
+        <li>门口<strong>留 1 米</strong>（轮椅能过）</li>
+        <li>小凳子<strong>全部移除</strong>（绊倒高发）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. 浴室 -->
+  <div class="section">
+    <div class="section-title">🛁 2. 浴室改造（最危险的地方）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">摔倒高发地</span>
+      <span class="section-tag">第 1 名</span>
+    </div>
+
+    <div class="intro">
+      浴室是<strong>家中最危险</strong>的地方：水 + 滑 + 站立。<br>
+      SCA 患者摔倒<strong>30% 发生在浴室</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 必装</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>防滑垫</strong>（淋浴区 + 浴缸外）</li>
+        <li><strong>淋浴椅</strong>（坐着洗，救命神器）</li>
+        <li><strong>扶手</strong>（淋浴 + 马桶）</li>
+        <li><strong>手持花洒</strong>（坐着也能洗）</li>
+        <li><strong>夜灯</strong></li>
+        <li><strong>紧急呼叫器</strong>（拉绳/按铃）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">洗澡姿势（推荐）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>坐着洗</strong>（最安全）</li>
+        <li>用<strong>淋浴椅</strong> 或 浴缸内<strong>洗澡凳</strong></li>
+        <li>不要<strong>单脚站立</strong>洗</li>
+        <li>不<strong>锁门</strong>（家人能进）</li>
+        <li>水温<strong>提前调好</strong>（不要洗到一半调）</li>
+        <li>洗澡时间<strong>不超过 15 分钟</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">如厕安全</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>马桶<strong>旁边装扶手</strong>（起身用）</li>
+        <li>加高<strong>马桶垫</strong>（容易站起来）</li>
+        <li>夜间<strong>坐便</strong> > 蹲便（蹲着更危险）</li>
+        <li>起身<strong>慢慢来</strong>（3-3-3 法则）</li>
+      </ul>
+    </div>
+
+    <div class="warning">
+      <div class="warning-label">⚠️ 浴室禁止</div>
+      • <strong>独自动作</strong>（中后期必有人陪）<br>
+      • <strong>赤脚</strong>（穿防滑拖鞋）<br>
+      • <strong>锁门</strong>（防意外无法救援）<br>
+      • <strong>用浴缸</strong>（后期必换淋浴）
+    </div>
+  </div>
+
+  <!-- 3. 卧室 -->
+  <div class="section">
+    <div class="section-title">🛏️ 3. 卧室改造</div>
+
+    <div class="intro">
+      SCA 患者<strong>每天 1/3 时间在卧室</strong>。<br>
+      卧室安全 = 睡眠质量。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">床的选择</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>床高<strong>45-50 cm</strong>（膝盖能 90° 弯曲）</li>
+        <li>床<strong>不能太软</strong>（起身难）</li>
+        <li>床<strong>不能太硬</strong>（压迫骨突）</li>
+        <li><strong>中等硬度</strong>最好</li>
+        <li>床边<strong>装扶手</strong>（起床用）</li>
+        <li>床脚<strong>装挡板</strong>（防床移位）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">床头物品</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>床头柜<strong>伸手够到</strong></li>
+        <li>必备：<strong>水杯、手机、紧急呼叫器</strong></li>
+        <li>有<strong>小夜灯</strong></li>
+        <li>暖水袋/暖宝宝（冬季）</li>
+        <li>紧急呼叫器<strong>伸手能按</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">床边环境</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>床到卫生间<strong>无障碍</strong>（短距离）</li>
+        <li>床边<strong>有扶手</strong>（起床用）</li>
+        <li>床边<strong>不堆东西</strong>（防绊倒）</li>
+        <li>地面<strong>不滑</strong>（床边防滑垫）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. 衣物穿脱（详见 clothes.html） -->
+  <div class="section">
+    <div class="section-title">👕 4. 衣物穿脱（环境配合）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">环境配合</span>
+      <span class="section-tag">坐姿穿脱</span>
+    </div>
+
+    <div class="intro">
+      衣物穿脱在<strong>衣模块</strong>有详细说明。<br>
+      这里讲<strong>居家环境的配合</strong>：穿脱衣物的<strong>地点、座椅、辅助工具</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 穿脱衣物的环境选择</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>坐稳</strong>在<strong>硬椅子或床沿</strong>（不站着）</li>
+        <li>脚下<strong>不滑</strong>（穿防滑拖鞋）</li>
+        <li>身边<strong>有扶手</strong>（起床用）</li>
+        <li>地面<strong>无障碍物</strong>（防绊倒）</li>
+        <li>光<strong>明亮</strong>（看清扣子/拉链）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 4 件辅助好物</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>鞋拔</strong>（长柄，站着也能穿鞋）</li>
+        <li><strong>穿袜器</strong>（弯腰困难者）</li>
+        <li><strong>扣子辅助器</strong>（纽扣钩）</li>
+        <li><strong>弹性鞋带</strong>（不用系）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">衣物收纳建议</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li>常穿衣物<strong>挂在齐肩高</strong>（不弯腰不踮脚）</li>
+        <li><strong>抽屉</strong>用大把手（不用抠）</li>
+        <li>常用袜子<strong>放在前排</strong></li>
+        <li><strong>不穿的衣服</strong>扔掉（少即是多）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">🌙 睡前换睡衣</div>
+      <ul style="margin: 8px 0 0 20px; line-height: 1.8;">
+        <li><strong>宽松</strong>款式（方便穿脱）</li>
+        <li><strong>前开</strong>（不用套头）</li>
+        <li>夏<strong>短款</strong>（不闷），冬<strong>保暖</strong>（脚要暖）</li>
+        <li><strong>防滑袜</strong>（夜起不滑）</li>
+      </ul>
+    </div>
+
+    <div style="background: #f0fdf4; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 12px 0; font-size: 13px; color: var(--text); line-height: 1.7;">
+      <strong>💡 详细衣物穿脱技巧</strong>：<a href="clothes.html" style="color: var(--primary-dark);">打开衣模块</a><br>
+      <strong>💡 详细睡眠卫生</strong>：<a href="sleep.html" style="color: var(--primary-dark);">打开睡眠模块</a>
+    </div>
+  </div>
+
+  <!-- 5. 智能家居 -->
+  <div class="section">
+    <div class="section-title">📱 5. 智能家居（推荐）</div>
+
+    <div class="intro">
+      智能家居 = <strong>摔倒后的救命</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 必装</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>紧急呼叫器</strong>（拉绳式/佩戴式）</li>
+        <li>卧室、卫生间、客厅<strong>各 1 个</strong></li>
+        <li>价格 100-500 元，<strong>救命级</strong></li>
+        <li>摔倒后<strong>按一下</strong>，家人就知道</li>
+        <li>独居老人<strong>必装</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">🌟 推荐</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>智能手环</strong>（测心率、摔倒检测）</li>
+        <li><strong>智能音箱</strong>（紧急呼叫 + 提醒吃药）</li>
+        <li><strong>视频监控</strong>（家人远程看）</li>
+        <li><strong>电动护理床</strong>（后期）</li>
+        <li><strong>智能马桶</strong>（自动冲水）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 紧急情况 -->
+  <div class="section">
+    <div class="section-title">🚨 6. 紧急情况</div>
+
+    <div class="intro">
+      家里<strong>必备应急准备</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">家中必备</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>家中<strong>明显位置</strong>贴 120 电话</li>
+        <li>家人<strong>手机号</strong>贴在电话旁</li>
+        <li>急救盒：<strong>常用药、创可贴</strong></li>
+        <li>担架 / 轮椅（后期）</li>
+        <li>邻居 / 物业<strong>留备用钥匙</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">摔倒后处理</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>不要<strong>急着起身</strong>（可能骨折）</li>
+        <li>先<strong>坐起来</strong>，休息 30 秒</li>
+        <li>检查<strong>疼痛、出血、头晕</strong></li>
+        <li>有伤 → <strong>立即打 120</strong></li>
+        <li>无伤 → <strong>慢慢爬到沙发/椅子</strong>借力起身</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 改造优先级</div>
+    ① <strong>浴室防滑 + 扶手</strong>（最危险，必装）<br>
+    ② <strong>扶手</strong>（走廊 + 床边 + 楼梯）<br>
+    ③ <strong>紧急呼叫器</strong>（独居必装）<br>
+    ④ <strong>夜灯</strong>（走廊 + 卧室 + 卫生间）<br>
+    ⑤ <strong>移除门槛 + 地毯</strong>
+  </div>
+
+  <div class="summary">
+    <h3>🏠 住 · 核心要点</h3>
+    <p>
+      ✅ <strong>扶手</strong> = 走廊 + 浴室 + 楼梯 + 床边（必装）<br>
+      ✅ <strong>防滑</strong> = 浴室 + 地面 + 穿防滑鞋<br>
+      ✅ <strong>夜灯</strong> = 走廊 + 卧室 + 卫生间<br>
+      ✅ <strong>移除障碍</strong> = 门槛 + 地毯 + 杂物<br>
+      ✅ <strong>紧急呼叫器</strong>（独居必装）<br>
+      ✅ <strong>睡眠</strong> 7-8 小时 + 温水泡脚 + 拉伸<br>
+      ✅ <strong>摔倒后</strong>不要急着起身
+    </p>
+  </div>
+
+  <div class="footer">
+    🏠 Mavis 整理 · SCA 住 · 居家环境睡眠指南<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

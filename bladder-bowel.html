@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🚻 SCA 二便训练</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, #6b9b8e 0%, #557a6f 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(8, 145, 178, 0.25);
+  text-align: center;
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; }
+.hero p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+.exercise-tag.time { background: #d4e4dd; color: #557a6f; }
+.exercise-tag.effect { background: #f0f7f3; color: #557a6f; }
+.exercise-tag.difficulty { background: #d4e4dd; color: #557a6f; }
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid #c8553d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🚻 二便训练</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🚻</div>
+    <h1>SCA 二便训练</h1>
+    <p>改善<strong>尿频</strong> · <strong>尿急</strong> · <strong>便秘</strong><br>
+    SCA 影响<strong>盆底肌</strong>和<strong>膀胱</strong></p>
+  </div>
+
+  <div class="tip">
+    <strong>🚻 SCA 二便问题：</strong><br>
+    • <strong>尿频尿急</strong>（逼尿肌不稳）<br>
+    • <strong>排尿困难</strong>（中后期）<br>
+    • <strong>便秘</strong>（最常见，活动少）<br>
+    • <strong>大便失禁</strong>（后期）<br>
+    二便问题 = <strong>生活质量最大杀手</strong>。
+  </div>
+
+  <!-- 1. 膀胱训练 -->
+  <div class="section">
+    <div class="section-title">💧 1. 膀胱训练（尿频尿急）</div>
+
+    <div class="intro">
+      <strong>膀胱训练</strong> = 让膀胱<strong>装得多一点</strong>。<br>
+      SCA 患者膀胱<strong>装不住尿</strong>，容易尿急。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 1：定时排尿（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 全天</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>无论有没有尿意，<strong>定时去厕所</strong></li>
+        <li>开始：<strong>每 2 小时</strong>去 1 次</li>
+        <li>逐渐拉长：<strong>2.5 → 3 → 4 小时</strong></li>
+        <li>记录<strong>尿量</strong>，看进步</li>
+        <li>每天 <strong>全天</strong>坚持</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 2：尿急控制（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>突然尿急 → <strong>停下来</strong></li>
+        <li>用"5 步法"：</li>
+        <li style="margin-left: 20px;">① <strong>停</strong>（不要急跑）</li>
+        <li style="margin-left: 20px;">② <strong>缩骨盆</strong>（5 次快）</li>
+        <li style="margin-left: 20px;">③ <strong>深呼吸</strong>（3 次）</li>
+        <li style="margin-left: 20px;">④ <strong>分散注意</strong>（数 100）</li>
+        <li style="margin-left: 20px;">⑤ <strong>慢慢走</strong>去厕所</li>
+        <li>每天练习 <strong>5 次</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 3：盆底肌训练（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>想象"憋尿"<strong>缩骨盆</strong></li>
+        <li><strong>收紧</strong> 5 秒</li>
+        <li><strong>放松</strong> 5 秒</li>
+        <li>重复 <strong>10 次</strong>，每天 <strong>3 轮</strong></li>
+        <li>这是<strong>Kegel 训练</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 4：饮水调整</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 全天</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>每天<strong>1500-2000 ml</strong>水（不要少喝）</li>
+        <li><strong>睡前 2 小时</strong>少喝（减少夜尿）</li>
+        <li><strong>不喝</strong>咖啡、茶、酒精（刺激膀胱）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. 排尿困难 -->
+  <div class="section">
+    <div class="section-title">🚹 2. 排尿困难训练</div>
+
+    <div class="intro">
+      排尿困难 = <strong>尿不出、等待、尿流弱</strong>。<br>
+      SCA 中后期常见。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 5：Valsalva 手法</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐马桶，<strong>身体前倾</strong>，<strong>脚垫高</strong>（小凳）</li>
+          <li>深吸一口气，<strong>屏住</strong></li>
+          <li>腹部<strong>用力往下压</strong>（像<strong>用力排尿</strong>）</li>
+          <li>保持 <strong>5-10 秒</strong>，然后吐气</li>
+          <li>重复 <strong>3-5 次</strong>，帮膀胱排空</li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>增加<strong>膀胱压力</strong>，帮尿排干净</li>
+          <li>不剩尿 = <strong>减少尿路感染</strong></li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 注意：</strong><strong>心脏病、高血压</strong>禁用！会增高眼压、头压。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 6：听水声</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>感觉<strong>尿不出</strong>的时候</li>
+          <li>去厕所<strong>打开水龙头</strong>（不要用马桶冲水声，杂音）</li>
+          <li>听<strong>流水声</strong>，<strong>放松</strong></li>
+          <li>1-2 分钟后往往能<strong>反射性</strong>排尿</li>
+          <li>用<strong>手机播流水声</strong>也行</li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>水声<strong>条件反射</strong>，大脑听到<strong>“尿尿信号”</strong></li>
+          <li> 是<strong>古典</strong>促尿法，几十年验证</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 7：双排尿</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>排完尿，<strong>等 1 分钟</strong></li>
+        <li>再<strong>排 1 次</strong></li>
+        <li>排空<strong>更彻底</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. 便秘训练 -->
+  <div class="section">
+    <div class="section-title">💩 3. 便秘训练（重点）</div>
+
+    <div class="intro">
+      <strong>便秘 = SCA 最大的二便问题</strong>。<br>
+      活动少 + 喝水少 + 纤维少 + 药物。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 8：定时排便（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>早餐后</strong>定时去厕所</li>
+        <li>无论有没有便意，<strong>坐 5-10 分钟</strong></li>
+        <li>让<strong>胃结肠反射</strong>建立</li>
+        <li>每天 <strong>同一时间</strong></li>
+        <li>这是<strong>便秘治疗基础</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 9：排便姿势（推荐）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐马桶，<strong>双脚垫高</strong>（10-20 cm<strong>小凳</strong>）</li>
+          <li>身体<strong>微微前倾</strong>，<strong>手肘挨大腿</strong></li>
+          <li>这让<strong>肛直角</strong>变大，<strong>排便不费力</strong></li>
+          <li><strong>不套</strong>、不用力（<strong>  </strong> 拑）</li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>人类<strong>不发明马桶</strong>前是<strong>蹲式</strong>排便</li>
+          <li>垫脚 = <strong>模拟蹲式</strong></li>
+          <li>减少<strong>便秘+痔疮</strong></li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 注意：</strong>不<strong>用力持</strong>。有<strong>心脑血管病</strong>别用力。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 10：腹式呼吸（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐或躺，<strong>放松</strong></li>
+          <li>一只手放<strong>胸口</strong>，一只手放<strong>肚脐上方</strong></li>
+          <li><strong>鼻吸</strong>（4 秒）→ 肚子<strong>鼓</strong>，胸口<strong>不动</strong></li>
+          <li><strong>嘴呼</strong>（6 秒）→ 肚子<strong>缩</strong></li>
+          <li>这是 <strong> 1 次</strong>，重复 <strong>10 次</strong>，共 <strong>3 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么必做</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>帮助<strong>肠蠕动</strong>，<strong>防便秘</strong></li>
+          <li>还能<strong>减压</strong>，<strong>减轻便秘-焦虑循环</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 11：腹部按摩（推荐）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>顺时针<strong>揉肚子</strong></li>
+        <li>从<strong>右下</strong> → <strong>右上</strong> → <strong>左上</strong> → <strong>左下</strong></li>
+        <li>沿<strong>结肠</strong>方向</li>
+        <li>每天 <strong>3 分钟</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. 饮食 + 运动 -->
+  <div class="section">
+    <div class="section-title">🥗 4. 饮食 + 运动（防便秘）</div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 必做</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>每天 2000 ml 水</strong>（必做）</li>
+        <li><strong>每天 25-30g 纤维</strong></li>
+        <li style="margin-left: 20px;">• 燕麦、全麦</li>
+        <li style="margin-left: 20px;">• 蔬菜（西蓝花、菠菜）</li>
+        <li style="margin-left: 20px;">• 水果（苹果、香蕉、猕猴桃）</li>
+        <li style="margin-left: 20px;">• 红薯、玉米</li>
+        <li><strong>每天活动</strong>（哪怕坐椅子动）</li>
+        <li><strong>少吃</strong>精米精面</li>
+        <li><strong>不憋</strong>（有大便感就去）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. 大便失禁 -->
+  <div class="section">
+    <div class="section-title">💦 5. 大便失禁护理（后期）</div>
+
+    <div class="intro">
+      后期可能出现，<strong>不要羞耻</strong>，<strong>能管理</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 管理方法</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>成人纸尿裤</strong>（正常用）</li>
+        <li><strong>护臀膏</strong>（防皮肤破）</li>
+        <li><strong>定时坐便</strong>（早上 1 次）</li>
+        <li><strong>严重</strong>看肛肠科</li>
+        <li>不要<strong>憋尿憋便</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 尿失禁 -->
+  <div class="section">
+    <div class="section-title">💧 6. 尿失禁护理</div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 管理方法</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>男性</strong>：尿壶/集尿器</li>
+        <li><strong>女性</strong>：成人纸尿裤</li>
+        <li><strong>夜尿</strong>：床边放尿壶</li>
+        <li><strong>出门</strong>：提前查厕所</li>
+        <li><strong>严重</strong>：看泌尿科（可能导尿）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. 厕所安全 -->
+  <div class="section">
+    <div class="section-title">🚽 7. 厕所安全改造（必看）</div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 必装</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>马桶扶手</strong>（起身用）</li>
+        <li><strong>坐便器</strong>（不要蹲便）</li>
+        <li><strong>高马桶</strong>（中后期推荐）</li>
+        <li><strong>防滑垫</strong>（地板干）</li>
+        <li><strong>呼叫器</strong>（摔了能叫人）</li>
+        <li><strong>夜灯</strong>（晚上安全）</li>
+        <li><strong>不锁门</strong>（紧急时能进）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 二便训练必看</div>
+    • <strong>不憋尿</strong>（逼尿肌失代偿）<br>
+    • <strong>不憋便</strong>（便秘加重）<br>
+    • <strong>每天喝水</strong>（<strong>不要因为怕尿频少喝</strong>）<br>
+    • <strong>尿痛/血尿</strong>→ 看泌尿科<br>
+    • <strong>便血</strong>→ 看肛肠科（排除肠癌）
+  </div>
+
+  <div class="summary">
+    <h3>🚻 二便训练 · 核心要点</h3>
+    <p>
+      ✅ <strong>定时排尿</strong> = 治尿频<br>
+      ✅ <strong>盆底肌训练</strong> = Kegel<br>
+      ✅ <strong>尿急 5 步法</strong> = 控急<br>
+      ✅ <strong>定时排便</strong> = 防便秘<br>
+      ✅ <strong>每天 2000 ml 水</strong> = 必做<br>
+      ✅ <strong>纤维饮食</strong> = 防便秘<br>
+      ✅ <strong>厕所改造</strong> = 防摔
+    </p>
+  </div>
+
+  <div class="footer">
+    🚻 Mavis 整理 · SCA 二便训练<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

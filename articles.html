@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>📝 阿豪的文章专栏</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --accent: #d9986a;
+  --accent-soft: #f5e1d0;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(180deg, var(--bg-1) 0%, #fff 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--primary-soft) 0%, #e8f0e9 50%, var(--accent-soft) 100%);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  border: 1px solid var(--primary-soft);
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; color: var(--primary-dark); }
+.hero p { color: var(--text-soft); font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.intro {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--primary);
+}
+.intro-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+.intro p { font-size: calc(14px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.8; margin-bottom: 8px; }
+.intro p:last-child { margin-bottom: 0; }
+
+.tip {
+  background: linear-gradient(135deg, var(--accent-soft) 0%, #fce8d4 100%);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a3e1e;
+  line-height: 1.7;
+}
+
+.article {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--primary);
+  text-decoration: none;
+  color: var(--text);
+  display: block;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.article:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.article-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.article-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.article-meta {
+  display: flex;
+  gap: 10px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.article-tag {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.article-summary {
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.article-cta {
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  color: var(--primary);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.empty-state {
+  background: white;
+  border: 2px dashed var(--primary-soft);
+  border-radius: 14px;
+  padding: 40px 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.empty-icon { font-size: calc(48px * var(--fs-scale, 1)) !important; margin-bottom: 12px; opacity: 0.6; }
+.empty-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+.empty-desc {
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  line-height: 1.6;
+  max-width: 360px;
+  margin: 0 auto 14px;
+}
+
+.article-date {
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.submit-card {
+  background: linear-gradient(135deg, var(--primary-soft) 0%, #e8f0e9 100%);
+  border: 1px solid var(--primary-soft);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.submit-title {
+  font-size: calc(15px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+.submit-step {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text);
+  line-height: 1.7;
+}
+.submit-step strong { color: var(--primary-dark); }
+
+.section-title {
+  font-size: calc(18px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 20px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+</head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">📝 阿豪专栏</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">📝✍️</div>
+    <h1>阿豪的文章专栏</h1>
+    <p>SCA 病友的真实故事 · 经验分享 · 心理历程<br>
+    来自微信端的<strong>原创文章</strong>汇总</p>
+  </div>
+
+  <div class="intro">
+    <div class="intro-title">📖 关于这个专栏</div>
+    <p>这里是 <strong>阿豪</strong> 在微信公众号发布的所有 SCA 相关文章汇总。</p>
+    <p>每一篇都是 <strong>真实经历</strong>——可能是康复心得、生活调整、心理历程，也可能是给同样在路上的病友的一些小建议。</p>
+    <p>点开任意文章 → 跳转到 <strong>微信原文链接</strong>，可以看到完整内容和留言。</p>
+  </div>
+
+  <div class="tip">
+    <strong>💡 阅读说明：</strong><br>
+    • 点击文章卡片 → 在微信中打开原文<br>
+    • 微信文章需要<strong>登录微信</strong>才能看完整内容<br>
+    • 如果看不到内容，请复制标题到微信搜一搜
+  </div>
+
+  <div class="section-title">📚 所有文章</div>
+
+  <!-- 文章列表区 -->
+  <div id="article-list">
+    <!-- 第 1 篇 -->
+    <a href="https://mp.weixin.qq.com/s/fKuE-CEZa6W1fKq3wZS_HQ" target="_blank" rel="noopener" class="article">
+      <div class="article-icon">小脑</div>
+      <div class="article-title">SCA 病友：我选择了直面自己的焦虑</div>
+      <div class="article-meta">
+        <span class="article-tag">心理</span>
+        <span class="article-tag">焦虑</span>
+        <span class="article-date">📅 近期发布</span>
+      </div>
+      <div class="article-summary">
+        说起焦虑，现代人多多少少都有点。你不是 SCA 患者也会有，你身边不生病的同事也会有。所以有焦虑情绪，真不是什么屁大点的事儿，你无须太紧张。有情绪，我们处理就好了。SCA 这位会伴随我们很久的敌友，它像条臭鼻涕虫，黏在身上，甩也甩不掉。既然甩不掉，我们何不换个活法——试着接受它，跟它和解。这不是退让，也不是躺平任它宰割。<strong>从身体上跟它对抗，从精神上接受它。两头都要硬，但硬的方式不一样。</strong>
+      </div>
+      <div class="article-cta">微信阅读原文 →</div>
+    </a>
+
+    <!-- 凑数量提示 -->
+    <div class="empty-state" style="padding: 24px 16px;">
+      <div class="empty-icon" style="font-size: calc(32px * var(--fs-scale, 1)) !important;">📌</div>
+      <div class="empty-title" style="font-size: calc(14px * var(--fs-scale, 1)) !important;">更多文章陆续收录中…</div>
+      <div class="empty-desc" style="font-size: calc(12px * var(--fs-scale, 1)) !important;">如果你看到阿豪发了新的微信文章，<br>把链接发给 Mavis 就能加进来。</div>
+    </div>
+  </div>
+
+  <div class="section-title">📮 投稿 / 推荐文章</div>
+
+  <div class="submit-card">
+    <div class="submit-title">🆕 想看阿豪写什么？</div>
+    <p style="font-size: calc(13px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-bottom: 8px;">
+      你有想看的主题吗？或者看到阿豪发布的某篇文章想加进来？都可以告诉我们：
+    </p>
+    <div class="submit-step">
+      <strong>① 推荐文章</strong><br>
+      把阿豪的微信文章链接发给我（截图/复制）→ 我会加到列表里
+    </div>
+    <div class="submit-step">
+      <strong>② 提建议</strong><br>
+      想看阿豪写哪个方向？比如「工作」「家庭」「心理」「康复」 → 我会转给阿豪
+    </div>
+    <div class="submit-step">
+      <strong>③ 投稿</strong><br>
+      你自己也想写？可以把稿件发过来，我们一起打磨
+    </div>
+  </div>
+
+  <div class="intro" style="background: linear-gradient(135deg, var(--primary-soft) 0%, #e8f0e9 100%); border-left-color: var(--primary);">
+    <div class="intro-title">💌 阿豪说</div>
+    <p>我是 <strong>阿豪</strong>，一个 SCA 病友。</p>
+    <p>写这些文章不是为了当"导师"，而是<strong>把自己踩过的坑、走过的路记录下来</strong>。</p>
+    <p>如果有一句话能让你少走一点弯路，我就觉得值了。</p>
+    <p>—— 病友的陪伴，比什么都有用 ❤️</p>
+  </div>
+
+  <div class="footer">
+    📝 阿豪的文章专栏 · Mavis 整理<br>
+    SCA-patient Self-management System · 不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

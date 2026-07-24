@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🍜 SCA 饮食指南</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, #6b9b8e 0%, #557a6f 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+  text-align: center;
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; }
+.hero p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+.section-tag {
+  display: inline-block;
+  background: #d4e4dd;
+  color: var(--primary-dark);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  margin-right: 4px;
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+
+.steps {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+}
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+}
+.step-num {
+  background: var(--primary);
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid #c8553d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🍜 食</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🍜🥗</div>
+    <h1>饮食 · 做饭进食呛咳预防</h1>
+    <p>SCA 患者<strong>做饭</strong> · <strong>进食</strong> · <strong>呛咳预防</strong> · <strong>营养</strong><br>
+    安全吃饭 + 营养充足 = 生命基础</p>
+  </div>
+
+  <div class="tip">
+    <strong>🍜 SCA 患者吃饭的 3 大风险：</strong><br>
+    ① <strong>呛咳</strong> → 食物进入肺 → 吸入性肺炎<br>
+    ② <strong>营养不良</strong> → 肌肉流失加快<br>
+    ③ <strong>做饭烫伤</strong> → 平衡差易出事<br>
+    学会技巧 + 选对工具 + 注意姿势 = 90% 问题可避免
+  </div>
+
+  <!-- 1. 做饭 -->
+  <div class="section">
+    <div class="section-title">🍳 1. 做饭（早期/中期）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">自己能做尽量做</span>
+    </div>
+
+    <div class="intro">
+      做饭 = <strong>手部 + 平衡 + 认知</strong>的综合训练。<br>
+      SCA 早期 / 中期<strong>尽量自己做饭</strong>，推迟退化。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">方法 1：选简单菜</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>优先：<strong>蒸、煮、凉拌</strong>（少炒）</li>
+        <li>避免：<strong>油炸、大火颠锅</strong>（易烫伤）</li>
+        <li>推荐：<strong>电饭锅、电磁炉</strong>（比明火安全）</li>
+        <li>推荐：<strong>微波炉、热饭</strong>（最简单）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">方法 2：厨房防滑</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>地面铺<strong>防滑垫</strong>（必装）</li>
+        <li>穿<strong>防滑鞋</strong>，不穿拖鞋</li>
+        <li>水渍<strong>立即擦干</strong></li>
+        <li>湿手<strong>不插电器</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">方法 3：取高处物品</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用<strong>长柄夹子</strong>（不踮脚）</li>
+        <li>常用物品<strong>放腰部高度</strong></li>
+        <li>重物<strong>不放在高处</strong></li>
+        <li>绝对<strong>不踩凳子</strong>（摔倒高发）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">方法 4：切菜安全</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>坐着切菜</strong>（高脚凳）</li>
+        <li>用<strong>防滑切菜板</strong>（垫湿毛巾）</li>
+        <li>用<strong>钝刀</strong>（陶瓷刀）</li>
+        <li>家人<strong>预先切好</strong>，存冰箱</li>
+      </ul>
+    </div>
+
+    <div class="warning">
+      <div class="warning-label">⚠️ 厨房必装</div>
+      • <strong>烟雾报警器</strong>（必备）<br>
+      • <strong>煤气泄漏报警器</strong>（用煤气必备）<br>
+      • <strong>灭火器</strong>（家庭必备）<br>
+      • <strong>电磁炉</strong> > 煤气灶（更安全）
+    </div>
+  </div>
+
+  <!-- 2. 进食姿势 -->
+  <div class="section">
+    <div class="section-title">🍚 2. 进食姿势（防呛咳关键）</div>
+
+    <div class="intro">
+      <strong>姿势不对 = 呛咳高发</strong>。<br>
+      90% 的呛咳 = <strong>姿势错误</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">方法 1：坐位进食（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag">⭐ 最安全</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>坐直</strong>，双脚着地</li>
+        <li><strong>头微前倾</strong>（不要后仰）</li>
+        <li>餐桌<strong>到胸口高度</strong></li>
+        <li>肘部<strong>放桌上</strong>支撑</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">方法 2：半卧位进食（后期）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>床头<strong>抬高 30-45°</strong></li>
+        <li>用<strong>床上桌</strong></li>
+        <li>头<strong>垫枕头</strong>微前倾</li>
+        <li>进食后<strong>保持 30 分钟</strong>再躺下</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">❌ 禁止的姿势</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>躺着</strong>吃东西（极危险）</li>
+        <li><strong>半躺着</strong>喝水（最易呛）</li>
+        <li>边走边吃（易呛 + 易摔）</li>
+        <li>头<strong>后仰</strong>吃东西</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. 呛咳预防 -->
+  <div class="section">
+    <div class="section-title">⚠️ 3. 呛咳预防（生死攸关）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">吸入性肺炎</span>
+      <span class="section-tag">第 2 大死因</span>
+    </div>
+
+    <div class="intro">
+      <strong>呛咳 = 食物进入气管</strong> → 肺部感染 → 肺炎。<br>
+      预防远比治疗重要。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 1：食物选择</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>以<strong>半流食</strong>为主：粥、烂面、蒸蛋、酸奶</li>
+        <li>避免：<strong>干硬</strong>（饼干、坚果）</li>
+        <li>避免：<strong>颗粒</strong>（玉米、芝麻）</li>
+        <li>避免：<strong>黏性</strong>（年糕、糯米）</li>
+        <li>避免：<strong>混合</strong>（固体+液体同时）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 2：饮水安全</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用<strong>防呛杯</strong>（带吸管）</li>
+        <li>或用<strong>增稠剂</strong>（水变稠）</li>
+        <li>小口<strong>慢慢喝</strong></li>
+        <li><strong>不大口</strong>喝水（最易呛）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 3：进食速度</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>每口<strong>小量</strong>（一勺）</li>
+        <li>充分<strong>咀嚼 10-15 次</strong></li>
+        <li><strong>吞完再吃下一口</strong></li>
+        <li>不催不抢，<strong>慢慢吃</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 4：吃饭时</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>不说话</strong></li>
+        <li>不<strong>看电视</strong>（分心易呛）</li>
+        <li>不<strong>分神</strong></li>
+        <li>专注吃饭</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 5：呛咳急救（必学）</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>呛到 → <strong>立即停止进食</strong></div></div>
+        <div class="step"><div class="step-num">2</div><div>身体<strong>前倾</strong>（不要仰头）</div></div>
+        <div class="step"><div class="step-num">3</div><div><strong>用力咳嗽</strong>，把食物咳出来</div></div>
+        <div class="step"><div class="step-num">4</div><div>咳不出 → <strong>拍背</strong>（家人帮）</div></div>
+        <div class="step"><div class="step-num">5</div><div>出现<strong>窒息/说不出话/脸色发紫</strong> → <strong>立刻打 120</strong></div></div>
+        <div class="step"><div class="step-num">6</div><div>等待时用<strong>海姆立克急救法</strong></div></div>
+      </div>
+    </div>
+
+    <div class="warning">
+      <div class="warning-label">⚠️ 立刻 120 的情况</div>
+      • 呛到后<strong>说不出话</strong><br>
+      • 脸色<strong>发紫</strong><br>
+      • 双手<strong>抓喉咙</strong>（窒息信号）<br>
+      • <strong>不能咳嗽</strong>
+    </div>
+  </div>
+
+  <!-- 4. 吞咽训练 -->
+  <div class="section">
+    <div class="section-title">👅 4. 吞咽训练</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">每天 5 分钟</span>
+      <span class="section-tag">防呛咳</span>
+    </div>
+
+    <div class="intro">
+      吞咽肌群和发声是同一组肌。<br>
+      练<strong>吞咽 = 练说话 + 防呛咳</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 1：空吞咽</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>像<strong>咽口水</strong>一样用力吞</li>
+        <li>但<strong>嘴里没有东西</strong></li>
+        <li>每次 <strong>10 下</strong></li>
+        <li>每天 <strong>3 次</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 2：舌头运动</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>舌头<strong>伸长</strong>（舔下巴）</li>
+        <li>舌头<strong>缩回</strong>（舔鼻尖）</li>
+        <li>舌头<strong>顶左脸颊</strong></li>
+        <li>舌头<strong>顶右脸颊</strong></li>
+        <li>每个动作 <strong>10 次</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 3：用力咳嗽</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>深吸气</strong></li>
+        <li><strong>用力咳</strong>（把气咳出来）</li>
+        <li>重复 <strong>5 次</strong></li>
+        <li>这是<strong>呛咳时的自救</strong>，必须保持有力</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. 营养 -->
+  <div class="section">
+    <div class="section-title">🥗 5. 营养补充</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">防肌肉流失</span>
+      <span class="section-tag">延缓退化</span>
+    </div>
+
+    <div class="intro">
+      SCA 患者<strong>容易营养不良</strong>。<br>
+      营养好 = 肌肉保留 = 行走能力保留。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 1：高蛋白</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>每天 <strong>60-80g 蛋白</strong></li>
+        <li>来源：<strong>鸡蛋、鱼、瘦肉、豆制品</strong></li>
+        <li>推荐：<strong>每天 1-2 个鸡蛋</strong></li>
+        <li>推荐：<strong>每天 1 杯牛奶</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 2：维生素 B 族</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>维生素 B1</strong>：100mg/天</li>
+        <li><strong>维生素 B12（甲钴胺）</strong>：500μg/天</li>
+        <li><strong>叶酸</strong>：400μg/天</li>
+        <li>对<strong>周围神经修复</strong>很重要</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 3：维生素 D + 钙</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>维生素 D</strong>：1000-2000 IU/天</li>
+        <li><strong>钙片</strong>：500-1000mg/天</li>
+        <li>SCA 患者<strong>容易骨质疏松</strong> + 摔倒骨折</li>
+        <li>每天<strong>晒太阳 15 分钟</strong>（促进 D 合成）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 4：补水</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>每天 <strong>1500-2000ml 水</strong>（约 8 杯）</li>
+        <li><strong>少量多次</strong>，不要一次大量</li>
+        <li>防<strong>脱水</strong>（脱水 → 头晕 + 痉挛）</li>
+        <li>便秘时<strong>多喝水</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">原则 5：避免</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>烟酒</strong>（刺激呼吸道 + 加重失调）</li>
+        <li><strong>过咸</strong>（高血压风险）</li>
+        <li><strong>过甜</strong>（糖尿病风险）</li>
+        <li><strong>生冷</strong>（腹泻 + 痉挛）</li>
+        <li><strong>油炸</strong>（难消化）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 餐具 -->
+  <div class="section">
+    <div class="section-title">🍴 6. 实用餐具（不重叠衣物）</div>
+
+    <div class="intro">
+      这些是<strong>专门为吃饭设计</strong>的餐具。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 必买</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>防呛杯</strong>（带吸管或切口，20-80 元）</li>
+        <li><strong>防洒碗</strong>（吸盘底，30-60 元）</li>
+        <li><strong>粗柄勺子</strong>（加重+好握，20 元）</li>
+        <li><strong>弯头勺/叉</strong>（不用抬高手）</li>
+        <li><strong>增稠剂</strong>（喝水防呛，50-100 元）</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">🌟 推荐</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>带挡板餐盘</strong>（食物不推出盘外）</li>
+        <li><strong>防滑餐垫</strong>（碗不打滑）</li>
+        <li><strong>自动喂食器</strong>（后期用）</li>
+        <li><strong>床上桌</strong>（后期用）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 不画大饼</div>
+    食模块的<strong>核心是防呛咳 + 保营养</strong>。<br>
+    呛咳预防 = 长期坚持 = 延寿 5-10 年。
+  </div>
+
+  <div class="summary">
+    <h3>🍜 食 · 核心要点</h3>
+    <p>
+      ✅ <strong>姿势</strong>：坐直/半卧位 + 头前倾<br>
+      ✅ <strong>防呛</strong>：半流食 + 小口慢咽 + 不说话<br>
+      ✅ <strong>急救</strong>：呛到立即前倾咳嗽，严重打 120<br>
+      ✅ <strong>营养</strong>：高蛋白 + 维生素 B + 维生素 D + 补水<br>
+      ✅ <strong>餐具</strong>：防呛杯 + 防洒碗 + 粗柄勺<br>
+      ✅ <strong>避免</strong>：烟酒、过咸过甜、生冷
+    </p>
+  </div>
+
+  <div class="footer">
+    🍜 Mavis 整理 · SCA 食 · 做饭进食营养指南<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

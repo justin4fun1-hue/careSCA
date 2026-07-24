@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🤹 SCA 协调训练</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, #6b9b8e 0%, #557a6f 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.25);
+  text-align: center;
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; }
+.hero p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+.exercise-tag.time { background: #d4e4dd; color: #557a6f; }
+.exercise-tag.effect { background: #f0f7f3; color: #557a6f; }
+.exercise-tag.difficulty { background: #d4e4dd; color: #557a6f; }
+
+.steps {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+}
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+}
+.step-num {
+  background: var(--primary);
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.why-box {
+  background: #f0f7f3;
+  border-left: 3px solid var(--primary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.6;
+}
+.why-label { font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid #c8553d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🤹 协调训练</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🤹🎯</div>
+    <h1>SCA 协调训练</h1>
+    <p>改善<strong>手眼协调</strong> · <strong>左右协调</strong> · <strong>精细动作</strong><br>
+    小脑 = 协调的<strong>指挥官</strong></p>
+  </div>
+
+  <div class="tip">
+    <strong>🤹 SCA 协调问题：</strong><br>
+    • <strong>手眼不协调</strong>（接球、写字难）<br>
+    • <strong>左右不协调</strong>（走路扭着）<br>
+    • <strong>精细动作差</strong>（系扣子、写字）<br>
+    • <strong>反应慢</strong>（接物掉）<br>
+    协调训练 = <strong>重新教身体配合</strong>。
+  </div>
+
+  <!-- 1. 上肢协调 -->
+  <div class="section">
+    <div class="section-title">✋ 1. 上肢协调训练</div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 1：手指对捏（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>拇指分别对捏<strong>其他 4 指</strong></li>
+        <li>每个对捏 <strong>5 秒</strong>，用力</li>
+        <li>重复 <strong>10 轮</strong></li>
+        <li>每天 <strong>3 次</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 2：指鼻训练（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>食指<strong>指自己鼻子</strong></li>
+        <li>再指<strong>前方的目标</strong>（笔、杯子）</li>
+        <li>来回<strong>反复指</strong></li>
+        <li>每天 <strong>3 分钟</strong></li>
+        <li>这是<strong>小脑功能经典测试</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 3：对指训练（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>拇指<strong>依次碰</strong>食指→中指→无名指→小指</li>
+        <li>再<strong>反方向</strong></li>
+        <li>越来越<strong>快</strong></li>
+        <li>每天 <strong>2-3 分钟</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 4：手指节奏操</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>像弹钢琴一样<strong>敲桌子</strong></li>
+        <li>1-2-3-4-5，5-4-3-2-1</li>
+        <li>每天 <strong>3 分钟</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. 手眼协调 -->
+  <div class="section">
+    <div class="section-title">👀 2. 手眼协调训练</div>
+
+    <div class="intro">
+      <strong>手眼协调</strong> = SCA 最大的日常生活困难。<br>
+      系扣子、写字、吃饭<strong>全靠这个</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 5：接球训练（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>家人<strong>抛球</strong>（先慢，网球大小）</li>
+        <li>距离 <strong>1-2 米</strong>开始</li>
+        <li>用<strong>双手接</strong>（易接）</li>
+        <li>每天 <strong>20-30 次</strong></li>
+        <li>逐渐<strong>单手</strong>、<strong>更远</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 6：抛球训练（推荐）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>选<strong>软球</strong>（网球、小足球）</li>
+          <li><strong>方法 1</strong>：<strong>向墙</strong>扔，弹回来<strong>双手接</strong>（距离 1-2 米）</li>
+          <li><strong>方法 2</strong>：在地上放<strong>小目标</strong>（垃圾箱、纸盒），<strong>对准扔</strong></li>
+          <li>每个 <strong>2 分钟</strong>，共 <strong>3 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>练<strong>手眼协调 + 距离感</strong></li>
+          <li>练<strong>力量控制</strong>（扔软不扔硬）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 7：筷子夹豆（推荐）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用<strong>筷子夹黄豆</strong>（很难）</li>
+        <li>放碗里<strong>1 分钟</strong>夹多少</li>
+        <li>每天 <strong>3 分钟</strong></li>
+        <li>是<strong>精细手眼协调</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. 左右协调 -->
+  <div class="section">
+    <div class="section-title">🙌 3. 左右协调训练</div>
+
+    <div class="intro">
+      SCA 患者<strong>左右不协调</strong>，是走路摇晃的根源之一。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 8：交替拍肩</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>左手<strong>拍右肩</strong>，右手<strong>拍左肩</strong></li>
+        <li>交替拍，越来越快</li>
+        <li>每天 <strong>2 分钟</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 9：左右画圈（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>双手<strong>同时画圈</strong></li>
+        <li>一会<strong>同向</strong>，一会<strong>反向</strong></li>
+        <li>每天 <strong>3 分钟</strong></li>
+        <li>是<strong>经典协调训练</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 10：双手不同动作</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐ 中等</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>左手<strong>画圆</strong>，右手<strong>画方</strong></li>
+        <li>左手<strong>握拳</strong>，右手<strong>伸掌</strong></li>
+        <li>每天 <strong>3 分钟</strong></li>
+        <li>这是<strong>高级协调</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 11：交替脚（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐<strong>硬椅子</strong>，不靠背</li>
+          <li>左脚<strong>抬起 10 cm</strong>，放下</li>
+          <li>右脚<strong>抬起 10 cm</strong>，放下</li>
+          <li>这是<strong> 1 次</strong>，重复 <strong>20-30 次</strong></li>
+          <li>节奏稳定（1 秒 1 次）</li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么必做</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>走路 = <strong>交替抬脚</strong>的动作</li>
+          <li>坐姿练这个 = 减少摔、可以路上老</li>
+          <li>边看边打电话都能练</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 上下肢协调 -->
+  <div class="section">
+    <div class="section-title">🦵 4. 上下肢协调</div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 12：原地踏步摆手（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>原地<strong>踏步</strong>，<strong>同向摆手</strong></li>
+        <li>左脚+左手，右脚+右手</li>
+        <li>节奏<strong>1-1-1-1</strong></li>
+        <li>每天 <strong>3 分钟</strong></li>
+        <li>这是<strong>走路协调</strong>的基础</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 13：踏步 + 拍手</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>踏步时<strong>双手交叉拍腿</strong></li>
+        <li>左脚+拍左腿</li>
+        <li>每天 <strong>3 分钟</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. 精细动作 -->
+  <div class="section">
+    <div class="section-title">✏️ 5. 精细动作训练</div>
+
+    <div class="intro">
+      精细动作 = <strong>生活自理的基础</strong>。<br>
+      训练 = 延缓退化。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 14：系扣子训练（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>准备<strong>一件衬衫</strong>（从大扣子开始）</li>
+          <li>先练<strong>单手摸到扣子</strong>、<strong>拿起</strong></li>
+          <li>再练<strong>对到扣眼</strong>、<strong>伸进去</strong></li>
+          <li>最后<strong>拉到另一边</strong>，扣上</li>
+          <li>从 <strong>1 颗扣子</strong>开始，重复 <strong>5-10 颗</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么必做</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>系扣子是<strong>独立生活</strong>的关键技能</li>
+          <li>练手眼协调 + 手指灵活度</li>
+          <li>从大到小，<strong>逐步进价</strong></li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 辅助选项：</strong>中期后实在扣不上 → 改<strong>魔术贴衣服</strong>（详细看衣模块）。这不是偷懒，是<strong>实用主义</strong>。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 15：写字练习（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>每天<strong>写日记</strong>或抄一段话</li>
+        <li>用<strong>粗柄笔</strong></li>
+        <li>字<strong>大一点</strong></li>
+        <li>这是<strong>最好的精细训练</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 16：翻书页</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>一页一页<strong>翻书</strong></li>
+        <li>训练<strong>手指灵活度</strong></li>
+        <li>每天 <strong>3 分钟</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 实用工具 -->
+  <div class="section">
+    <div class="section-title">🛍️ 6. 协调训练好物</div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 推荐</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>康复球</strong>（圆球+弹力）</li>
+        <li><strong>握力球</strong>（软硬不同）</li>
+        <li><strong>九孔棍</strong>（手指协调）</li>
+        <li><strong>魔方</strong>（高级）</li>
+        <li><strong>串珠</strong>（精细）</li>
+        <li><strong>拼图</strong>（手眼协调）</li>
+        <li><strong>掌上游戏</strong>（手眼）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 协调训练必看</div>
+    • <strong>慢！</strong> 不要急<br>
+    • <strong>不疲劳</strong> 时练<br>
+    • <strong>循序渐进</strong>，从简单开始<br>
+    • <strong>每天 5-10 分钟</strong>就够
+  </div>
+
+  <div class="summary">
+    <h3>🤹 协调训练 · 核心要点</h3>
+    <p>
+      ✅ <strong>指鼻训练</strong> = 小脑经典<br>
+      ✅ <strong>接球</strong> = 手眼协调<br>
+      ✅ <strong>写字</strong> = 精细动作<br>
+      ✅ <strong>交替动作</strong> = 左右协调<br>
+      ✅ <strong>踏步摆手</strong> = 上下肢协调<br>
+      ✅ <strong>每天 5-10 分钟</strong>就有效
+    </p>
+  </div>
+
+  <div class="footer">
+    🤹 Mavis 整理 · SCA 协调训练<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

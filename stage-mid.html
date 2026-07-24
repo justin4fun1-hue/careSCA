@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🟡 中期 SCA 康复计划（扶墙 / 扶人 / 轮椅过渡）</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero { box-shadow: 0 2px 12px rgba(107, 155, 142, 0.18);
+  text-align: center;
+}
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; margin-bottom: 4px; line-height: 1; }
+.hero h1 { font-size: calc(16px * var(--fs-scale, 1)) !important; margin-bottom: 4px; font-weight: 800; }
+.hero p { color: #f0f7f3; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+.section-tag {
+  display: inline-block;
+  background: #f0f7f3;
+  color: var(--primary-dark);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  margin-right: 4px;
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+.exercise-tag.time { background: #d4e4dd; color: #557a6f; }
+.exercise-tag.freq { background: #f0f7f3; color: #557a6f; }
+
+.daily-plan {
+  background: linear-gradient(135deg, #fffbeb 0%, #f0f7f3 100%);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.daily-title {
+  font-size: calc(18px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  text-align: center;
+  margin-bottom: 14px;
+}
+.daily-item {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-left: 3px solid var(--primary);
+}
+.daily-time {
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 2px;
+}
+.daily-content {
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text);
+}
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.goal-box {
+  background: linear-gradient(135deg, #d4e4dd 0%, #bfdbfe 100%);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+.goal-label { font-weight: 800; color: #557a6f; margin-bottom: 4px; font-size: calc(14px * var(--fs-scale, 1)) !important; }
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #f0f7f3; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🟡 中期康复</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon" style="font-size: 0; line-height: 0;">
+      <svg viewBox="0 0 96 80" width="60" height="50" style="vertical-align: middle;">
+        <g stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- 前面框架（前左竖管） -->
+          <line x1="22" y1="14" x2="22" y2="68" stroke-width="3.5"/>
+          <!-- 前面框架（前右竖管） -->
+          <line x1="50" y1="14" x2="50" y2="68" stroke-width="3.5"/>
+          <!-- 后面框架 -->
+          <line x1="28" y1="18" x2="28" y2="68" stroke-width="2.5"/>
+          <line x1="56" y1="18" x2="56" y2="68" stroke-width="2.5"/>
+          <!-- 前面上横管（手握） -->
+          <line x1="22" y1="14" x2="50" y2="14" stroke-width="4"/>
+          <!-- 前面中横管（加强） -->
+          <line x1="22" y1="42" x2="50" y2="42" stroke-width="3"/>
+          <!-- 后面上横管 -->
+          <line x1="28" y1="18" x2="56" y2="18" stroke-width="2.5"/>
+          <!-- 后面中横管 -->
+          <line x1="28" y1="44" x2="56" y2="44" stroke-width="2.5"/>
+          <!-- 前面底部连接 -->
+          <line x1="22" y1="68" x2="50" y2="68" stroke-width="2.5"/>
+          <!-- 后面底部连接 -->
+          <line x1="28" y1="68" x2="56" y2="68" stroke-width="2"/>
+          <!-- 斜撑 -->
+          <line x1="22" y1="14" x2="28" y2="18" stroke-width="2.5"/>
+          <line x1="50" y1="14" x2="56" y2="18" stroke-width="2.5"/>
+          <line x1="22" y1="42" x2="28" y2="44" stroke-width="2"/>
+          <line x1="50" y1="42" x2="56" y2="44" stroke-width="2"/>
+          <line x1="22" y1="68" x2="28" y2="68" stroke-width="2"/>
+          <line x1="50" y1="68" x2="56" y2="68" stroke-width="2"/>
+          <!-- 4 个脚 -->
+          <line x1="22" y1="68" x2="22" y2="74" stroke-width="3"/>
+          <line x1="50" y1="68" x2="50" y2="74" stroke-width="3"/>
+          <line x1="28" y1="68" x2="28" y2="74" stroke-width="2.5"/>
+          <line x1="56" y1="68" x2="56" y2="74" stroke-width="2.5"/>
+          <!-- 轮子（前 2 个） -->
+          <circle cx="22" cy="76" r="3" fill="#1a1a1a" stroke="none"/>
+          <circle cx="50" cy="76" r="3" fill="#1a1a1a" stroke="none"/>
+          <!-- 后脚（2 个） -->
+          <line x1="28" y1="74" x2="28" y2="78" stroke-width="2.5"/>
+          <line x1="56" y1="74" x2="56" y2="78" stroke-width="2.5"/>
+          <!-- 手柄胶套 -->
+          <rect x="18" y="14" width="4" height="12" rx="2" fill="#1a1a1a" stroke="none"/>
+          <rect x="50" y="14" width="4" height="12" rx="2" fill="#1a1a1a" stroke="none"/>
+          <rect x="24" y="18" width="4" height="10" rx="2" fill="#1a1a1a" stroke="none"/>
+          <rect x="56" y="18" width="4" height="10" rx="2" fill="#1a1a1a" stroke="none"/>
+        </g>
+      </svg>
+    </div>
+    <h1>中期 SCA 康复计划</h1>
+    <p>扶墙 / 扶人 / 轮椅过渡期<br>
+    <strong>安全 + 维持</strong>是最重要的</p>
+  </div>
+
+  <div class="tip">
+    <strong>🟡 中期特点：</strong><br>
+    • 独立行走困难，<strong>需要扶墙或助行器</strong><br>
+    • 部分患者开始<strong>用轮椅</strong>（但还能短距离走）<br>
+    • 摔倒风险高<br>
+    • 这个阶段<strong>不要追求"走得远"</strong>，要<strong>"走得稳"</strong>
+  </div>
+
+  <div class="goal-box">
+    <div class="goal-label">🎯 中期康复 3 大目标</div>
+    ① <strong>防止跌倒</strong>（首要任务，安全第一）<br>
+    ② <strong>维持剩余功能</strong>（不要退化太快）<br>
+    ③ <strong>适应辅助工具</strong>（助行器/轮椅）
+  </div>
+
+  <!-- 每日安排 -->
+  <div class="daily-plan">
+    <div class="daily-title">📅 中期 · 每日训练安排（约 1 小时）</div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌅 早上 7:00 - 起床（3-3-3 法则）</div>
+      <div class="daily-content">坐起 30 秒 → 双腿垂下 30 秒 → 扶东西站起 30 秒</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌅 早上 8:00 - 扶墙/助行器短走</div>
+      <div class="daily-content">室内<strong>扶墙/助行器走 10-15 分钟</strong>（不要出门）</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌞 上午 10:00 - 坐位训练</div>
+      <div class="daily-content">坐位平衡 + 6 部位拉伸 15 分钟</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌞 中午 12:00 - 午餐（细嚼慢咽）</div>
+      <div class="daily-content">半流食为主 · 严防呛咳</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌞 下午 2:00 - 上肢训练</div>
+      <div class="daily-content">抓握 + 手臂力量 10 分钟</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌞 下午 4:00 - 坐轮椅/休息</div>
+      <div class="daily-content">听音乐/聊天/看书 · 不要强求走路</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌙 晚上 7:00 - 晚餐后</div>
+      <div class="daily-content">坐位 6 部位拉伸 10 分钟</div>
+    </div>
+
+    <div class="daily-item">
+      <div class="daily-time">🌙 晚上 9:00 - 睡前放松</div>
+      <div class="daily-content">温水泡脚 10 分钟 + 全身放松 10 分钟</div>
+    </div>
+  </div>
+
+  <!-- 4 大核心 -->
+  <div class="section">
+    <div class="section-title">🚶 核心 1 · 安全行走（扶墙/助行器）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">每天 15-20 分钟</span>
+      <span class="section-tag">必有人陪</span>
+    </div>
+
+    <div class="intro">
+      中期<strong>不要逞强独立走</strong>。<br>
+      扶墙/助行器 = <strong>保护自己</strong>，不是丢脸。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 1：室内扶墙/助行器走（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 10-15 分钟</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>在<strong>家中有扶手</strong>的地方走</li>
+        <li>速度：<strong>每秒 0.5 步</strong>（非常慢）</li>
+        <li>每走 5-10 步<strong>坐下休息</strong></li>
+        <li><strong>身边必有人</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 2：坐-站转移（重要）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag freq">📅 每天 3 次</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>从椅子<strong>站起来</strong>：扶扶手 5 秒起立</li>
+        <li>坐回去：<strong>慢慢坐</strong>，3 秒</li>
+        <li>重复 10 次</li>
+        <li>这是<strong>防跌倒的关键</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🪑 核心 2 · 坐位训练（重点）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">每天 20 分钟</span>
+      <span class="section-tag">轮椅期基础</span>
+    </div>
+
+    <div class="intro">
+      中期开始，<strong>大量时间在坐</strong>。<br>
+      坐位训练 = 维持上肢功能 + 防止脊柱变形。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 3：坐位平衡（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <div style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text-soft); margin: 8px 0 12px;">坐越久身体稳 = 身体控制越好。中期重点练躯干稳定。</div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐<strong>硬椅子</strong>（不软沙发），<strong>不靠背</strong></li>
+          <li><strong>双脚平放地面</strong>，与肩同宽</li>
+          <li>双手<strong>交叉放胸前</strong>（不撑身体）</li>
+          <li>保持 <strong>1 分钟</strong>，身体<strong>不摇</strong>、不后仰</li>
+          <li>逐天加 <strong>10 秒</strong>，目标 <strong>3 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">进阶动作（3 周后）</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li><strong>闭眼</strong>坐稳 1 分钟</li>
+          <li>坐稳时<strong>转头</strong>看左、看右</li>
+          <li>坐稳时<strong>有人轻推肩膀</strong>，你<strong>不要倒</strong></li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 安全提示：</strong>坐位训练<strong>必有人陪</strong>。附近有手扶的东西（桌子、门框）。<strong>不锁厕所门</strong>。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 4：坐位 6 部位拉伸（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 15 分钟</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <div style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text-soft); margin: 8px 0 12px;">坐椅子上完成，一个部位接一个部位，不急、不接。</div>
+
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">① 脖子等长收缩（2 分钟）</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐直，<strong>双手交叉放后脑勺</strong>（不压下去）</li>
+          <li>头<strong>往后用力</strong>，手<strong>同时往前挡</strong>，两个力相互抵消</li>
+          <li>这就是“等长” = 肌肉用力但<strong>脖子不动</strong></li>
+          <li>保持 <strong>10 秒</strong>，放松 5 秒</li>
+          <li>重复 <strong>6-8 次</strong></li>
+          <li>然后<strong>换方向</strong>：手推前额，头往前用力（防低头）</li>
+        </ul>
+      </div>
+
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">② 肩膀耸肩-放松（2 分钟）</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐直，双手<strong>自然垂两侧</strong></li>
+          <li><strong>用力耸起双肩</strong>（贴近耳朵），保持 3 秒</li>
+          <li><strong>突然完全放松</strong>，肩掉下来</li>
+          <li>重复 <strong>10-15 次</strong></li>
+          <li>“耸-放”中间<strong>停顿 1 秒</strong>，感受对比</li>
+        </ul>
+      </div>
+
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">③ 手握拳-松拳（2 分钟）</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>双手<strong>慢慢握拳</strong>（1 秒握紧）</li>
+          <li>保持 <strong>5 秒</strong>，<strong>慢慢张开</strong>手指、伸直（3 秒）</li>
+          <li>每次<strong>要打到最大范围</strong></li>
+          <li>重复 <strong>15-20 次</strong></li>
+          <li>可同时<strong>抅手腕</strong>转圈（左 5、右 5）</li>
+        </ul>
+      </div>
+
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">④ 手臂摆动（2 分钟）</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐直，<strong>双手垂两侧</strong></li>
+          <li>慢慢<strong>向前摆到头顶</strong>（合掌），保持 3 秒</li>
+          <li>慢慢<strong>向两侧打开</strong>成“大”字，保持 3 秒</li>
+          <li>重复 <strong>10 次</strong></li>
+          <li>慢！<strong>不甩</strong>，主控</li>
+        </ul>
+      </div>
+
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">⑤ 大腿坐位拉伸（3 分钟）</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐椅子边缘，<strong>一条腿屈膝</strong>抬到胸口</li>
+          <li>双手<strong>抱小腿</strong>，上身微微后仰</li>
+          <li>保持 <strong>30 秒</strong>，<strong>换边</strong></li>
+          <li>每边 <strong>3 次</strong></li>
+          <li>重点是<strong>后仰拉大膈后侧</strong>，不是抱膝</li>
+        </ul>
+      </div>
+
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">⑥ 小腿坐位勾脚（2 分钟）</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐直，<strong>双腿伸直</strong>（不赳二郎腿）</li>
+          <li><strong>脚尖用力勾向自己</strong>（脚肚拉伸）</li>
+          <li>保持 <strong>10 秒</strong>，放松</li>
+          <li>重复 <strong>10 次</strong></li>
+          <li>再<strong>脚尖向下蹬</strong>（脚肚收紧）保持 10 秒，<strong>10 次</strong></li>
+          <li>这2个动作<strong>交替</strong> = 小腿舒缩</li>
+        </ul>
+      </div>
+
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">⑦ 脚趾抓毛巾（2 分钟）</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>地上放一条<strong>小毛巾</strong>（或纸巾）</li>
+          <li>用<strong>脚趾抓起</strong>毛巾，<strong>抬起</strong>、保持 3 秒、放下</li>
+          <li>每脚 <strong>10-15 次</strong></li>
+          <li>可以换<strong>弹珠</strong>脚趾夹起来（练精细）</li>
+          <li>练<strong>脚趾灵活度 + 小腿 + 足弓</strong></li>
+        </ul>
+      </div>
+
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 12px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 拉伸时注意：</strong><br>
+        • 每个动作<strong>不疼</strong>，紧绷可以、不能针刺<br>
+        • <strong>不弹震</strong>（balistic stretch 易伤）<br>
+        • <strong>不憋气</strong>，保持正常呼吸<br>
+        • 中期 <strong>15 分钟</strong>刚好，不要加速
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✋ 核心 3 · 上肢训练</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">每天 10 分钟</span>
+      <span class="section-tag">维持自理能力</span>
+    </div>
+
+    <div class="intro">
+      中期<strong>手部功能开始受影响</strong>。<br>
+      早期训练可以<strong>延缓手部退化</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 5：握橡皮球（中等强度）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>准备<strong>弹力球</strong>（硬度可选）</li>
+          <li>手<strong>五指</strong>包住球，<strong>用力挤压</strong></li>
+          <li>保持 <strong>5 秒</strong>，慢慢松开</li>
+          <li>重复 <strong>10-15 次</strong>，共 <strong>3 分钟</strong></li>
+          <li>可以<strong>换手</strong>练（双手）</li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么必做</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>练<strong>手指屈曲力量</strong></li>
+          <li>练<strong>手内肌</strong>，<strong>防</strong>中期<strong>握力下降</strong></li>
+          <li>中期这个动作<strong>变得</strong>重要</li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 注意：</strong>球<strong>不</strong>要太硬。累<strong>了</strong>就停。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 6：手指对捏</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>挴指<strong>分别</strong>对捏<strong>食指</strong> → <strong>中指</strong> → <strong>无名指</strong> → <strong>小指</strong></li>
+          <li>每个手指 <strong>对捏保持 5 秒</strong></li>
+          <li>重复 <strong>5-8 轮</strong></li>
+          <li>能<strong>弹响</strong> = 有效果</li>
+          <li>共 <strong>3 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么必做</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>练<strong>挴指-指</strong>精细动作</li>
+          <li>中期<strong>挴指控制力</strong>必下降，早练迟揕</li>
+          <li>写字、拿筷子、拿手机 都靠这个</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 7：自己吃饭/喝水（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 三餐</span>
+        <span class="exercise-tag freq">📅 每天</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用<strong>粗柄勺子</strong>（加重+好握）</li>
+        <li>用<strong>防洒水杯</strong>（带吸管）</li>
+        <li>尽量<strong>自己吃</strong>，不要喂</li>
+        <li><strong>吃饭就是最好的训练</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">💪 核心 4 · 防压疮（中期必学）</div>
+    <div style="margin-bottom: 12px;">
+      <span class="section-tag">每 2 小时</span>
+      <span class="section-tag">必看</span>
+    </div>
+
+    <div class="intro">
+      中期<strong>坐的时间长</strong> → 容易<strong>压疮</strong>。<br>
+      压疮一旦发生，<strong>难治</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 8：减压动作（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 1-2 分钟</span>
+        <span class="exercise-tag freq">📅 每 2 小时</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>坐轮椅时，<strong>双手撑扶手</strong>抬起身体 30 秒</li>
+        <li>或身体<strong>向左右倾</strong>各 30 秒</li>
+        <li>让臀部<strong>减压</strong></li>
+        <li>每天 <strong>至少 8-10 次</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 心理 -->
+  <div class="section">
+    <div class="section-title">💬 心理调适（重要！）</div>
+    <div class="intro">
+      中期是<strong>心理最难</strong>的阶段。<br>
+      从"能走"到"要轮椅"= 巨大心理落差。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">每周必做</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>和<strong>家人</strong>说出真实感受</li>
+        <li>加入<strong>病友群</strong>（你不是一个人）</li>
+        <li><strong>专业心理咨询</strong>（医院有）</li>
+        <li>写<strong>康复日记</strong>，记录进步</li>
+        <li>继续<strong>喜欢的事</strong>（画画、听音乐）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 中期最易犯的错</div>
+    ① <strong>不服老，强行独立走</strong> → 摔倒骨折<br>
+    ② <strong>不重视营养</strong> → 肌肉流失加快<br>
+    ③ <strong>整天躺/坐</strong> → 心肺功能下降<br>
+    ④ <strong>瞒着不治</strong> → 错失最佳调整时机
+  </div>
+
+  <div class="summary">
+    <h3>🟡 中期 · 核心要点</h3>
+    <p>
+      ✅ <strong>安全</strong>第一，<strong>防跌倒</strong>最重要<br>
+      ✅ <strong>用辅助工具不丢脸</strong>，保护自己<br>
+      ✅ <strong>坐位训练</strong>是重点<br>
+      ✅ <strong>手部训练</strong> = 维持自理能力<br>
+      ✅ <strong>防压疮</strong>每 2 小时一次<br>
+      ✅ <strong>心理</strong>不可忽视
+    </p>
+  </div>
+
+  <div class="footer">
+    🟡 Mavis 整理 · 中期 SCA 康复计划 · 安全过渡<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

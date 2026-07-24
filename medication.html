@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>💊 SCA 病友服药记录</title>
+<style>
+  body {
+    font-family: "Microsoft YaHei", "SimSun", sans-serif;
+    background: #f3ede2;
+    margin: 0;
+    padding: 16px 12px;
+    color: #2d2a26;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .back-bar {
+    max-width: 800px;
+    margin: 0 auto 10px;
+  }
+  .back-btn {
+    display: inline-block;
+    background: white;
+    color: #557a6f;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: calc(13px * var(--fs-scale, 1)) !important;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  /* 顶部信息栏 */
+  .top-info {
+    max-width: 800px;
+    margin: 0 auto 12px;
+    background: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: calc(14px * var(--fs-scale, 1)) !important;
+  }
+  .top-info label { color: #6b665d; }
+  .top-info input {
+    border: none;
+    border-bottom: 1px dotted #999;
+    padding: 4px 6px;
+    font-size: calc(14px * var(--fs-scale, 1)) !important;
+    font-family: inherit;
+    background: transparent;
+    outline: none;
+    width: 100px;
+  }
+  .top-info input[name=gender] { width: 60px; }
+  .top-info input[name=age] { width: 50px; }
+  .top-info input[name=name] { width: 110px; }
+  .top-info .spacer { flex: 1; }
+
+  /* 按钮栏 */
+  .top-btns {
+    max-width: 800px;
+    margin: 0 auto 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .top-btns button {
+    padding: 8px 14px;
+    border: 1px solid #6b665d;
+    background: white;
+    color: #6b665d;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: calc(13px * var(--fs-scale, 1)) !important;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .top-btns button.primary {
+    background: #6b9b8e;
+    color: white;
+    border-color: #6b9b8e;
+  }
+  .top-btns button.primary:hover { background: #557a6f; }
+  .top-btns button:hover { background: #f3ede2; }
+  .top-btns button.primary:hover { background: #557a6f; }
+
+  /* 服药记录卡 */
+  .rx {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 28px 36px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-sizing: border-box;
+  }
+  .rx-title-bar {
+    text-align: center;
+    border-bottom: 2px solid #000;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .rx-date {
+    font-size: calc(18px * var(--fs-scale, 1)) !important;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  .rx-no {
+    font-size: calc(12px * var(--fs-scale, 1)) !important;
+    color: #555;
+  }
+  .rx-sub {
+    border-bottom: 1px solid #000;
+    padding-bottom: 4px;
+    font-size: calc(11px * var(--fs-scale, 1)) !important;
+    color: #555;
+    text-align: right;
+  }
+  .rx-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 24px;
+    border-bottom: 1px solid #000;
+    padding: 8px 0;
+    font-size: calc(13px * var(--fs-scale, 1)) !important;
+  }
+  .rx-info .field {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .rx-info .label { color: #333; white-space: nowrap; }
+  .rx-info input {
+    border: none;
+    border-bottom: 1px dotted #888;
+    flex: 1;
+    font-size: calc(13px * var(--fs-scale, 1)) !important;
+    padding: 2px 4px;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+  }
+
+  /* 表格 */
+  .rx-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: calc(13px * var(--fs-scale, 1)) !important;
+  }
+  .rx-table th, .rx-table td {
+    border: 1px solid #000;
+    padding: 6px 4px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .rx-table th { background: #f3ede2; font-weight: bold; }
+  .rx-table input[type=text] {
+    border: none;
+    width: 95%;
+    padding: 3px;
+    text-align: center;
+    font-size: calc(13px * var(--fs-scale, 1)) !important;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+  }
+  .rx-table input::placeholder {
+    color: #d9986a;
+    font-style: italic;
+  }
+  .rx-table .type-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+    font-size: calc(12px * var(--fs-scale, 1)) !important;
+  }
+  .rx-table .type-cell label {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+/* 加一行按钮（在表下） */
+  .add-row-wrap {
+    text-align: center;
+    margin: 12px 0 0;
+  }
+  .add-row-btn {
+    background: white;
+    border: 1px dashed #999;
+    color: #555;
+    padding: 6px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: calc(13px * var(--fs-scale, 1)) !important;
+    font-family: inherit;
+  }
+  .add-row-btn:hover {
+    background: #faf6f0;
+    color: #6b9b8e;
+    border-color: #6b9b8e;
+  }
+
+  /* 提示 */
+  .rx-tip {
+    margin-top: 18px;
+    font-size: calc(11px * var(--fs-scale, 1)) !important;
+    color: #6b665d;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* 打印/保存图片时 */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .back-bar, .top-btns, .add-row-wrap, .rx-tip { display: none !important; }
+    .top-info { display: none; }
+    .rx { box-shadow: none; padding: 20px 28px; max-width: 100%; }
+  }
+
+  @media (max-width: 600px) {
+    .rx { padding: 16px 14px; }
+    .rx-info { grid-template-columns: 1fr; }
+    .rx-table { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+    .rx-table th, .rx-table td { padding: 4px 2px; }
+    .top-info input { width: 80px; }
+  }
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="back-bar">
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<!-- 顶部信息栏 -->
+<div class="top-info">
+  <label>姓名：</label>
+  <input type="text" name="name" id="patientName" placeholder="患者姓名">
+  <label>日期：</label>
+  <input type="date" id="recordDate">
+  <label>性别：</label>
+  <input type="text" name="gender" id="patientGender" placeholder="男/女">
+  <label>年龄：</label>
+  <input type="text" name="age" id="patientAge" placeholder="岁">
+</div>
+
+<!-- 按钮栏 -->
+<div class="top-btns">
+  <button class="primary" onclick="window.print()">🖨️ 打印 / 生成 PDF</button>
+  <button onclick="saveAsImage()">🖼️ 保存为图片</button>
+  <button onclick="clearAll()">🗑️ 清空</button>
+</div>
+
+<!-- 服药记录卡 -->
+<div class="rx" id="rxCard">
+
+  <div class="rx-title-bar">
+    <div class="rx-date" id="rxDate">2026-07-14 服 药 记 录</div>
+    <div class="rx-no">No. ____</div>
+  </div>
+  <div class="rx-sub">Medication Record · SCA Patient Self-Management</div>
+
+  <div class="rx-info">
+    <div class="field">
+      <span class="label">姓 名：</span>
+      <input type="text" id="infoName" placeholder="姓名">
+    </div>
+    <div class="field">
+      <span class="label">性 别：</span>
+      <input type="text" id="infoGender" placeholder="男/女">
+    </div>
+    <div class="field">
+      <span class="label">年 龄：</span>
+      <input type="text" id="infoAge" placeholder="岁">
+    </div>
+    <div class="field">
+      <span class="label">日 期：</span>
+      <input type="text" id="infoDate" placeholder="日期">
+    </div>
+  </div>
+
+  <table class="rx-table" id="medTable">
+    <thead>
+      <tr>
+        <th style="width: 60px;">类别</th>
+        <th>药物名称（西药写成分名）</th>
+        <th style="width: 80px;">单片剂量</th>
+        <th style="width: 60px;">一日 次</th>
+        <th style="width: 60px;">一次 片</th>
+        <th style="width: 40px;"></th>
+      </tr>
+    </thead>
+    <tbody id="medBody">
+      <tr>
+        <td>
+          <div class="type-cell">
+            <label><input type="radio" name="t1" checked> 中药</label>
+            <label><input type="radio" name="t1"> 西药</label>
+          </div>
+        </td>
+        <td><input type="text" placeholder="如：阿莫西林 / 板蓝根颗粒"></td>
+        <td><input type="text" placeholder="0.25g"></td>
+        <td><input type="text" placeholder="3"></td>
+        <td><input type="text" placeholder="2"></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="type-cell">
+            <label><input type="radio" name="t2" checked> 中药</label>
+            <label><input type="radio" name="t2"> 西药</label>
+          </div>
+        </td>
+        <td><input type="text" placeholder="如：阿莫西林 / 板蓝根颗粒"></td>
+        <td><input type="text" placeholder="0.25g"></td>
+        <td><input type="text" placeholder="3"></td>
+        <td><input type="text" placeholder="2"></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="type-cell">
+            <label><input type="radio" name="t3" checked> 中药</label>
+            <label><input type="radio" name="t3"> 西药</label>
+          </div>
+        </td>
+        <td><input type="text" placeholder="如：阿莫西林 / 板蓝根颗粒"></td>
+        <td><input type="text" placeholder="0.25g"></td>
+        <td><input type="text" placeholder="3"></td>
+        <td><input type="text" placeholder="2"></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="add-row-wrap">
+    <button class="add-row-btn" onclick="addRow()">＋ 加一行</button>
+  </div>
+
+  <div class="rx-tip">
+    💊 每日服药后填写 · 数据仅存本机 · 看医生时打印/截图带走
+  </div>
+
+</div>
+
+<!-- html2canvas 用于保存为图片 -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<script>
+  // 初始化日期
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('recordDate').value = today;
+  document.getElementById('infoDate').value = today;
+  document.getElementById('rxDate').textContent = today + ' 服 药 记 录';
+
+  document.getElementById('recordDate').addEventListener('change', function() {
+    document.getElementById('infoDate').value = this.value;
+    document.getElementById('rxDate').textContent = this.value + ' 服 药 记 录';
+  });
+
+  // 顶部信息同步
+  document.getElementById('patientName').addEventListener('input', function() {
+    document.getElementById('infoName').value = this.value;
+  });
+  document.getElementById('patientGender').addEventListener('input', function() {
+    document.getElementById('infoGender').value = this.value;
+  });
+  document.getElementById('patientAge').addEventListener('input', function() {
+    document.getElementById('infoAge').value = this.value;
+  });
+
+  // 新增一行
+  function addRow() {
+    const tbody = document.getElementById('medBody');
+    const rowCount = tbody.rows.length + 1;
+    const newRow = tbody.rows[0].cloneNode(true);
+    newRow.querySelectorAll('input[type=text]').forEach(inp => inp.value = '');
+    const radios = newRow.querySelectorAll('input[type=radio]');
+    radios[0].name = 't' + rowCount;
+    radios[0].checked = true;
+    radios[1].name = 't' + rowCount;
+    newRow.cells[0].querySelectorAll('label').forEach((lbl, i) => {
+      const radio = lbl.querySelector('input');
+      radio.name = 't' + rowCount;
+    });
+    tbody.appendChild(newRow);
+  }
+
+// 清空
+  function clearAll() {
+    if (!confirm('确定要清空所有内容吗？')) return;
+    document.getElementById('medBody').querySelectorAll('input[type=text]').forEach(inp => inp.value = '');
+    document.getElementById('patientName').value = '';
+    document.getElementById('patientGender').value = '';
+    document.getElementById('patientAge').value = '';
+  }
+
+  // 保存为图片
+  function saveAsImage() {
+    const card = document.getElementById('rxCard');
+    const btns = document.querySelector('.add-row-wrap');
+    const tip = document.querySelector('.rx-tip');
+    const originalBtn = event.target;
+    const originalText = originalBtn.textContent;
+    originalBtn.textContent = '⏳ 生成中...';
+    originalBtn.disabled = true;
+
+    // 临时隐藏加一行按钮和提示
+    if (btns) btns.style.visibility = 'hidden';
+    if (tip) tip.style.visibility = 'hidden';
+
+    html2canvas(card, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      logging: false
+    }).then(canvas => {
+      const link = document.createElement('a');
+      const name = document.getElementById('patientName').value || '匿名';
+      const date = document.getElementById('recordDate').value;
+      link.download = `服药记录_${name}_${date}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      originalBtn.textContent = originalText;
+      originalBtn.disabled = false;
+      if (btns) btns.style.visibility = 'visible';
+      if (tip) tip.style.visibility = 'visible';
+    }).catch(err => {
+      alert('生成图片失败：' + err.message);
+      originalBtn.textContent = originalText;
+      originalBtn.disabled = false;
+      if (btns) btns.style.visibility = 'visible';
+      if (tip) tip.style.visibility = 'visible';
+    });
+  }
+</script>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

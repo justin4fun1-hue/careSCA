@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🗣️ SCA 构音障碍训练</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, #6b9b8e 0%, #557a6f 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(236, 72, 153, 0.25);
+  text-align: center;
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; }
+.hero p { color: #fbcfe8; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+.exercise-tag.time { background: #d4e4dd; color: #557a6f; }
+.exercise-tag.effect { background: #f0f7f3; color: #557a6f; }
+.exercise-tag.difficulty { background: #d4e4dd; color: #557a6f; }
+
+.steps {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+}
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+}
+.step-num {
+  background: var(--primary);
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.why-box {
+  background: #f0f7f3;
+  border-left: 3px solid var(--primary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.6;
+}
+.why-label { font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid #c8553d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #fbcfe8; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🗣️ 构音训练</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🗣️💬</div>
+    <h1>SCA 构音障碍训练</h1>
+    <p>改善<strong>说话含糊</strong> · <strong>语速控制</strong> · <strong>声音清晰度</strong><br>
+    小脑萎缩 → 构音肌<strong>失调</strong></p>
+  </div>
+
+  <div class="tip">
+    <strong>🗣️ SCA 构音障碍特点：</strong><br>
+    • <strong>说话慢</strong>或<strong>过快</strong>（节律失调）<br>
+    • <strong>声音小</strong>，音量不稳<br>
+    • <strong>含糊不清</strong>（舌唇不协调）<br>
+    • <strong>语调平淡</strong>，像机器人<br>
+    构音训练 = <strong>清晰说话 + 慢速控制</strong>。
+  </div>
+
+  <!-- 1. 呼吸支持 -->
+  <div class="section">
+    <div class="section-title">🌬️ 1. 呼吸支持（说话的基础）</div>
+
+    <div class="intro">
+      <strong>没有气 = 说不出来</strong>。<br>
+      构音训练前<strong>必先练呼吸</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 1：长音训练（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>深吸气</li>
+        <li>持续<strong>发"啊——"</strong></li>
+        <li>尽量<strong>长</strong>（目标 15 秒）</li>
+        <li>每天 <strong>10 次</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 2：数数练习</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>一口气从 <strong>1 数到 20</strong></li>
+        <li>逐渐增加 30、40</li>
+        <li>每天 <strong>5 次</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. 唇部训练 -->
+  <div class="section">
+    <div class="section-title">👄 2. 唇部训练</div>
+
+    <div class="intro">
+      <strong>唇部力量</strong> = 决定 p、b、m 等声音的清晰度。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 3：撅嘴-咧嘴（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>撅嘴</strong>（亲嘴）3 秒</li>
+        <li>再<strong>咧嘴笑</strong> 3 秒</li>
+        <li>交替做 <strong>20 次</strong></li>
+        <li>每天 <strong>2 次</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 4：鼓腮（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>用鼻子<strong>吸气</strong></li>
+          <li><strong>闭嘴</strong>，嘴巴鼓起来（像<strong>吹气球</strong>）</li>
+          <li>保持 <strong>10 秒</strong>，<strong>不漏气</strong></li>
+          <li>用手轻按<strong>左腮</strong>，把气挤到<strong>右腮</strong></li>
+          <li>保持 5 秒，再挤到<strong>左腮</strong></li>
+          <li>重复 <strong>5-8 轮</strong>，共 <strong>2 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么必做</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>练<strong>面颊肌 + 口轮匝肌</strong>（说话+吃饭的肌）</li>
+          <li>练<strong>嘴部控制力</strong>= 发音、吃东西不漏</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 5：b、p 音练习</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用力发 <strong>"b——p——b——p——"</strong></li>
+        <li>每天 <strong>2 分钟</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. 舌头训练 -->
+  <div class="section">
+    <div class="section-title">👅 3. 舌头训练</div>
+
+    <div class="intro">
+      <strong>舌头灵活度</strong> = 决定 t、d、n、l 等声音。<br>
+      SCA 患者舌头<strong>僵硬、笨拙</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 6：伸舌-缩舌（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>舌头<strong>伸长</strong>（舔下巴）</li>
+        <li>再<strong>缩回</strong></li>
+        <li>重复 <strong>20 次</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 7：舌头上下左右</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>舌头顶<strong>上</strong>（舔上颚）</li>
+        <li>再顶<strong>下</strong>（舔下巴）</li>
+        <li>再顶<strong>左</strong>，再顶<strong>右</strong></li>
+        <li>每个方向 <strong>10 次</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 8：舌头画圈（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>闭嘴</li>
+          <li>舌头<strong>舔上唇</strong> → <strong>右嘴角</strong> → <strong>下唇</strong> → <strong>左嘴角</strong> → 回到上唇（顺时针）</li>
+          <li><strong>顺时针 5 圈</strong>，每圈<strong>慢</strong>、<strong>稳</strong></li>
+          <li>换<strong>逆时针 5 圈</strong></li>
+          <li>每天 <strong>2 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么必做</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>练<strong>舌头控制力</strong>，说话<strong>不结巴</strong></li>
+          <li>练<strong>舌头灵活度</strong>，吃东西不剩渣</li>
+          <li>吞咽也靠舌</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 9：t、d 音练习</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用力发 <strong>"t——t——t——"</strong></li>
+        <li>再发 <strong>"d——d——d——"</strong></li>
+        <li>交替 <strong>t-d-t-d-t-d</strong></li>
+        <li>每天 <strong>2 分钟</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. 下颌训练 -->
+  <div class="section">
+    <div class="section-title">🦷 4. 下颌训练</div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 10：张大嘴</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>脸<strong>对镜子</strong>，看嘴能不能张到最大</li>
+          <li><strong>慢慢张大</strong>（像打哈欠），<strong>不要快</strong></li>
+          <li>保持 <strong>5 秒</strong>，<strong>不要动</strong></li>
+          <li>慢慢<strong>合上</strong></li>
+          <li>重复 <strong>10 次</strong>，共 <strong>2 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>练<strong>下颌关节活动度</strong></li>
+          <li>练<strong>嘴部肌群</strong></li>
+          <li>防下颌<strong>蒌缩</strong>，吃东西更顺</li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 注意：</strong>下颌关节响/<strong>疼痛</strong>不要做。有颚下颌关节病看医生。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 11：左右移动下颌</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>下颌<strong>向左移</strong>（不看镜子感受）</li>
+        <li>保持 3 秒，再<strong>向右</strong></li>
+        <li>重复 <strong>10 次</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. 语速控制 -->
+  <div class="section">
+    <div class="section-title">⏱️ 5. 语速控制（关键）</div>
+
+    <div class="intro">
+      SCA 患者<strong>语速失控</strong>（过快或过慢）。<br>
+      <strong>慢速 + 清晰</strong> = 听懂的关键。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 12：节拍器说话（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>用<strong>节拍器</strong>（60 bpm）</li>
+        <li>每个<strong>"嘀"</strong>说<strong>1 个字</strong></li>
+        <li>例：<strong>"我——今——天——很——好"</strong></li>
+        <li>从<strong>慢</strong>开始，逐渐加快</li>
+        <li>每天 <strong>5 分钟</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 13：手指敲字</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>说话时<strong>手指敲桌面</strong>，每个字敲 1 次</li>
+        <li>控制<strong>节奏</strong>，不会越来越快</li>
+        <li>每天 <strong>5 分钟</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 朗读训练 -->
+  <div class="section">
+    <div class="section-title">📖 6. 朗读训练</div>
+
+    <div class="intro">
+      <strong>朗读</strong> = 综合构音训练。<br>
+      必须<strong>慢 + 清晰</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 14：朗读短文（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 10 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>选<strong>短文</strong>（新闻、诗歌）</li>
+        <li><strong>慢速</strong>朗读</li>
+        <li>每个字<strong>清楚</strong></li>
+        <li>家人<strong>记录</strong>（每月对比）</li>
+        <li>每天 <strong>10 分钟</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 15：绕口令（推荐）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐ 中等</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>"四是四，十是十"</li>
+        <li>"八百标兵奔北坡"</li>
+        <li><strong>慢速</strong>开始，<strong>清晰</strong>第一</li>
+        <li>每天 <strong>3 分钟</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. 音量训练 -->
+  <div class="section">
+    <div class="section-title">🔊 7. 音量训练</div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 16：音量控制</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>站或坐<strong>捴子</strong></li>
+          <li>从 <strong>1 数到 10</strong></li>
+          <li>第 1 轮：<strong>小声→大声</strong>（1 最小，10 最大）</li>
+          <li>第 2 轮：<strong>大声→小声</strong></li>
+          <li>第 3 轮：<strong>大声→小声</strong></li>
+          <li>重复 <strong>3 轮</strong>，共 <strong>3 分钟</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>SCA 患者<strong>音量不稳</strong>，这个练可控</li>
+          <li>练<strong>肺部控制</strong>= 说话不发喘</li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 注意：</strong>不要<strong>咪着</strong>着<strong>说</strong>。<strong>保护声带</strong>，<strong>多喝水</strong>。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 17：喊声训练</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>在<strong>开阔地</strong>喊"啊——"</li>
+        <li>尽量<strong>大声</strong></li>
+        <li>每天 <strong>2 分钟</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. 沟通工具 -->
+  <div class="section">
+    <div class="section-title">📱 8. 沟通辅助工具（后期）</div>
+
+    <div class="intro">
+      后期说话困难，<strong>用工具补充</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 实用工具</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>写字板</strong>（最简单）</li>
+        <li><strong>手机打字</strong>（微信）</li>
+        <li><strong>语音输入</strong>（自动转文字）</li>
+        <li><strong>字母板</strong>（指向字母）</li>
+        <li><strong>眼控仪</strong>（眼动打字）</li>
+        <li><strong>头控鼠标</strong>（后期）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 构音训练必看</div>
+    • <strong>不急</strong>，慢慢说<br>
+    • <strong>每次不超过 15 分钟</strong>（声带疲劳）<br>
+    • <strong>多喝水</strong>（保护声带）<br>
+    • 严重 → <strong>看言语治疗师</strong>
+  </div>
+
+  <div class="summary">
+    <h3>🗣️ 构音训练 · 核心要点</h3>
+    <p>
+      ✅ <strong>长音训练</strong> = 改善气短<br>
+      ✅ <strong>唇舌操</strong> = 改善含糊<br>
+      ✅ <strong>节拍器说话</strong> = 控制语速<br>
+      ✅ <strong>慢速朗读</strong> = 综合训练<br>
+      ✅ <strong>音量训练</strong> = 改善声音小<br>
+      ✅ <strong>后期</strong>用沟通工具补充
+    </p>
+  </div>
+
+  <div class="footer">
+    🗣️ Mavis 整理 · SCA 构音障碍训练<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🧍 SCA 姿势训练</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, #6b9b8e 0%, #557a6f 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.25);
+  text-align: center;
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; }
+.hero p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+.exercise-tag.time { background: #d4e4dd; color: #557a6f; }
+.exercise-tag.effect { background: #f0f7f3; color: #557a6f; }
+.exercise-tag.difficulty { background: #d4e4dd; color: #557a6f; }
+
+.steps {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+}
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+}
+.step-num {
+  background: var(--primary);
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.why-box {
+  background: #f0f7f3;
+  border-left: 3px solid var(--primary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.6;
+}
+.why-label { font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid #c8553d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🧍 姿势训练</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🧍‍♂️</div>
+    <h1>SCA 姿势训练</h1>
+    <p>纠正<strong>异常姿势</strong>：驼背 / 头前伸 / 脊柱侧弯<br>
+    维持<strong>正确体态</strong></p>
+  </div>
+
+  <div class="tip">
+    <strong>🧍 SCA 姿势问题：</strong><br>
+    • <strong>驼背</strong>（最常见）<br>
+    • <strong>头前伸</strong>（看电脑/手机）<br>
+    • <strong>脊柱侧弯</strong>（长期不平衡）<br>
+    • <strong>骨盆倾斜</strong>（走路偏斜导致）<br>
+    • <strong>膝过伸</strong>（代偿稳定）<br>
+    姿势不对 → <strong>关节磨损、疼痛、呼吸浅</strong>。
+  </div>
+
+  <!-- 1. 正常姿势 -->
+  <div class="section">
+    <div class="section-title">🧍 1. 正常姿势（先了解）</div>
+
+    <div class="intro">
+      <strong>正常站姿</strong>：侧面看，耳、肩、髋、膝、踝<strong>一条线</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">✅ 正常站姿 5 点</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>① 头顶<strong>向上</strong>（像被线吊着）</li>
+        <li>② <strong>下巴微收</strong>（不前伸）</li>
+        <li>③ 肩膀<strong>打开</strong>（不内扣）</li>
+        <li>④ 腰<strong>自然曲度</strong>（不过度前挺）</li>
+        <li>⑤ 膝盖<strong>微弯</strong>（不锁死）</li>
+      </ul>
+    </div>
+
+    <div class="why-box">
+      <div class="why-label">小脑 为什么 SCA 姿势差？</div>
+      小脑协调差 → 肌肉代偿不平衡 → 姿势<strong>越走越歪</strong>。
+    </div>
+  </div>
+
+  <!-- 2. 站姿训练 -->
+  <div class="section">
+    <div class="section-title">🧍 2. 站姿训练</div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 1：贴墙站（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>后脑勺、肩、臀、脚跟<strong>贴墙</strong></div></div>
+        <div class="step"><div class="step-num">2</div><div>腰离墙 <strong>一个手掌</strong>距离</div></div>
+        <div class="step"><div class="step-num">3</div><div>保持 <strong>2 分钟</strong>，不靠墙</div></div>
+        <div class="step"><div class="step-num">4</div><div>每天 <strong>3 组</strong></div></div>
+      </div>
+      <div class="why-box">
+        <div class="why-label">小脑 为什么有效？</div>
+        贴墙 = <strong>物理定位</strong>正确姿势。<br>
+        反复练 = 肌肉记忆正确姿势。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 2：头顶书</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 1 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>头上放<strong>一本书</strong>（或枕头）</li>
+        <li>靠墙站，保持书<strong>不掉</strong></li>
+        <li>保持 <strong>2 分钟</strong></li>
+        <li>这是<strong>经典训练</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 3：缩下巴训练（治头前伸）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>后脑勺靠墙</li>
+        <li><strong>下巴向后</strong>收（挤双下巴）</li>
+        <li>保持 <strong>5 秒</strong>，放松</li>
+        <li>重复 <strong>10 次</strong></li>
+        <li>这是<strong>治头前伸</strong>的经典动作</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. 驼背纠正 -->
+  <div class="section">
+    <div class="section-title">🐢 3. 驼背纠正训练</div>
+
+    <div class="intro">
+      SCA 患者<strong>驼背最常见</strong>。<br>
+      驼背 → 呼吸浅 → 容易疲劳 → 更驼背。<br>
+      <strong>恶性循环</strong>必须打破。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 4：扩胸运动（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>双手<strong>在身后交扣</strong></div></div>
+        <div class="step"><div class="step-num">2</div><div>慢慢<strong>向后拉伸</strong>（手向后伸）</div></div>
+        <div class="step"><div class="step-num">3</div><div>挺胸，<strong>肩胛骨夹紧</strong></div></div>
+        <div class="step"><div class="step-num">4</div><div>保持 <strong>15 秒</strong></div></div>
+        <div class="step"><div class="step-num">5</div><div>重复 <strong>10 次</strong></div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 5：俯卧撑（简化版）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐ 中等</span>
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>俯卧，<strong>双手撑地</strong></li>
+        <li>慢慢<strong>撑起上半身</strong>（不抬腿）</li>
+        <li>保持 <strong>5 秒</strong>，放下</li>
+        <li>重复 <strong>5-10 次</strong></li>
+        <li>这是<strong>扩展胸椎</strong>最好的动作</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 6：猫牛式</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>四肢着地（<strong>手膝跪位</strong>）</li>
+        <li>吸气：<strong>凹背</strong>，抬头（牛式）</li>
+        <li>呼气：<strong>拱背</strong>，低头（猫式）</li>
+        <li>每个动作 <strong>4 秒</strong></li>
+        <li>重复 <strong>8-10 次</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. 头前伸纠正 -->
+  <div class="section">
+    <div class="section-title">👤 4. 头前伸纠正</div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 7：颈深肌训练（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>仰卧</strong>在床上</li>
+        <li><strong>下巴向胸口收</strong>（不抬头）</li>
+        <li>保持 <strong>5 秒</strong></li>
+        <li>重复 <strong>10 次</strong></li>
+        <li>这是<strong>治头前伸</strong>最有效动作</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 8：靠墙天使</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>背贴墙，双手举<strong>"投降姿势"</strong></li>
+        <li>手背贴墙，<strong>慢慢上下移动</strong></li>
+        <li>上下 <strong>10 次</strong></li>
+        <li>同时<strong>缩下巴</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. 脊柱侧弯 -->
+  <div class="section">
+    <div class="section-title">📐 5. 脊柱侧弯纠正</div>
+
+    <div class="intro">
+      SCA 患者因<strong>步态不对称</strong>，常合并<strong>脊柱侧弯</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 9：坐姿侧弯（向凹侧弯）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>坐椅子<strong>背挺直</strong>，<strong>双手抱头</strong>（不推头）</li>
+          <li>向<strong>凹侧</strong>（医生会告诉你哪一侧是<strong>凹进去</strong>的）缓慢弯曲</li>
+          <li>到<strong>舒服的最大位置</strong>，保持 <strong>10 秒</strong></li>
+          <li>慢慢回正</li>
+          <li>重复 <strong>10 次</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>脊柱侧弯 = 一侧<strong>凸</strong>、一侧<strong>凹</strong></li>
+          <li>拉<strong>凹侧</strong>= 伸展缩短的肌肉</li>
+          <li>练<strong>凹侧</strong>= 逐渐对称</li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 注意：</strong><strong>凹侧让医生定</strong>，不要凭感觉自己判断。边变、重着要 拍片复查。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 10：骨盆倾斜纠正</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>靠墙站，<strong>骨盆贴墙</strong></li>
+        <li><strong>收紧腹肌</strong>，让腰贴墙</li>
+        <li>保持 <strong>10 秒</strong>，放松</li>
+        <li>重复 <strong>10 次</strong></li>
+        <li>这是<strong>矫正骨盆前倾</strong>的有效方法</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 坐姿 -->
+  <div class="section">
+    <div class="section-title">💺 6. 坐姿纠正</div>
+
+    <div class="intro">
+      SCA 患者<strong>每天坐 8-12 小时</strong>。<br>
+      坐姿 = <strong>第二重要</strong>的姿势。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">✅ 正确坐姿 5 点</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>① <strong>臀部坐满</strong>椅子（不悬空）</li>
+        <li>② <strong>腰贴</strong>椅背（或垫枕头）</li>
+        <li>③ <strong>双脚平放</strong>地面</li>
+        <li>④ 屏幕<strong>与眼平</strong></li>
+        <li>⑤ 每 <strong>30 分钟</strong> 起来活动</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 11：坐姿矫正（每小时）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>每小时<strong>自我检查</strong>坐姿</li>
+        <li>纠正：<strong>收下巴 + 挺胸 + 脚平放</strong></li>
+        <li>这是<strong>习惯养成</strong>，1 周形成</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. 躺姿 -->
+  <div class="section">
+    <div class="section-title">🛏️ 7. 躺姿纠正</div>
+
+    <div class="exercise">
+      <div class="exercise-title">✅ 正确躺姿</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>仰卧</strong>：枕头<strong>不高于一拳</strong>高度</li>
+        <li><strong>侧卧</strong>：<strong>双膝间夹枕头</strong>（防腰痛）</li>
+        <li><strong>俯卧</strong>：不建议（压迫胸腹）</li>
+        <li>床垫<strong>不塌陷</strong>（每年检查）</li>
+        <li>枕头<strong>支撑颈椎</strong>（不只后脑勺）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. 实用工具 -->
+  <div class="section">
+    <div class="section-title">🛍️ 8. 姿势辅助工具</div>
+
+    <div class="exercise">
+      <div class="exercise-title">⭐ 推荐</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li><strong>矫姿带</strong>（提醒驼背）</li>
+        <li><strong>腰垫</strong>（办公椅用）</li>
+        <li><strong>颈枕</strong>（办公室小憩）</li>
+        <li><strong>屏幕支架</strong>（抬高到眼平）</li>
+        <li><strong>矫姿镜</strong>（贴在墙上，纠正站姿）</li>
+        <li><strong>瑜伽砖</strong>（坐姿垫高）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 姿势训练必看</div>
+    • 姿势纠正<strong>缓慢</strong>，不要拉伤<br>
+    • 严重脊柱侧弯 → <strong>先看医生</strong>（可能需要支具）<br>
+    • 训练有<strong>酸痛</strong>正常，<strong>剧痛</strong>立即停
+  </div>
+
+  <div class="summary">
+    <h3>🧍 姿势训练 · 核心要点</h3>
+    <p>
+      ✅ <strong>贴墙站</strong> = 找正确姿势<br>
+      ✅ <strong>扩胸运动</strong> = 治驼背<br>
+      ✅ <strong>缩下巴</strong> = 治头前伸<br>
+      ✅ <strong>坐姿矫正</strong> = 每小时检查<br>
+      ✅ <strong>矫姿带</strong> = 提醒工具<br>
+      ✅ <strong>坚持 1 周</strong> 看到变化
+    </p>
+  </div>
+
+  <div class="footer">
+    🧍 Mavis 整理 · SCA 姿势训练<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

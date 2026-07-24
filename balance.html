@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b9b8e">
+<title>🦶 SCA 平衡训练</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6b9b8e;
+  --primary-dark: #557a6f;
+  --primary-soft: #d4e4dd;
+  --bg-1: #faf6f0;
+  --bg-2: #f3ede2;
+  --text: #2d2a26;
+  --text-soft: #6b665d;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(107, 155, 142, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: calc(16px * var(--fs-scale, 1)) !important; font-weight: 700; color: var(--primary-dark); }
+.back-btn {
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.hero {
+  background: linear-gradient(135deg, #6b9b8e 0%, #557a6f 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.25);
+  text-align: center;
+}
+.hero-icon { font-size: calc(56px * var(--fs-scale, 1)) !important; margin-bottom: 8px; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; margin-bottom: 8px; font-weight: 800; }
+.hero p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.6; }
+
+.tip {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.7;
+}
+
+.section {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: calc(20px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.intro {
+  background: #faf6f0;
+  border-left: 3px solid var(--text-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: var(--text-soft);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.exercise {
+  background: linear-gradient(135deg, #f0f7f3 0%, #d4e4dd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.exercise-title {
+  font-size: calc(16px * var(--fs-scale, 1)) !important;
+  font-weight: 800;
+  color: #2d4a3a;
+  margin-bottom: 6px;
+}
+.exercise-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.exercise-tag {
+  display: inline-block;
+  background: white;
+  color: #2d4a3a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 600;
+}
+.exercise-tag.time { background: #d4e4dd; color: #557a6f; }
+.exercise-tag.effect { background: #f0f7f3; color: #557a6f; }
+.exercise-tag.difficulty { background: #d4e4dd; color: #557a6f; }
+
+.steps {
+  background: white;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+}
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+}
+.step-num {
+  background: var(--primary);
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.why-box {
+  background: #f0f7f3;
+  border-left: 3px solid var(--primary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+  color: #557a6f;
+  line-height: 1.6;
+}
+.why-label { font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
+
+.warning {
+  background: #fbeae5;
+  border-left: 4px solid #c8553d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: calc(13px * var(--fs-scale, 1)) !important;
+  color: #7a2718;
+  line-height: 1.6;
+}
+.warning-label { font-weight: 800; margin-bottom: 4px; }
+
+.summary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.summary h3 { color: white; font-size: calc(18px * var(--fs-scale, 1)) !important; margin-bottom: 12px; }
+.summary p { color: #d4e4dd; font-size: calc(14px * var(--fs-scale, 1)) !important; line-height: 1.7; text-align: left; }
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: calc(12px * var(--fs-scale, 1)) !important;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .hero { padding: 24px 18px; }
+  .hero h1 { font-size: calc(19px * var(--fs-scale, 1)) !important; }
+  .section { padding: 16px; }
+}
+
+/* 字体大小调节器 */
+.font-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 4px 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border: 1px solid #d4e4dd;
+}
+.font-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #6b665d;
+  transition: all 0.2s;
+  min-width: 32px;
+  text-align: center;
+}
+.font-btn:hover { background: #d4e4dd; color: #557a6f; }
+.font-btn.active { background: #6b9b8e; color: white; }
+.font-btn-label {
+  font-size: calc(11px * var(--fs-scale, 1)) !important;
+  color: #6b665d;
+  padding: 0 6px;
+  border-left: 1px solid #d4e4dd;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* 字体大小等级 —— 用 CSS 变量控制 */
+:root { --fs-scale: 1; }
+html.fs-small { --fs-scale: 0.875; }
+html.fs-medium { --fs-scale: 1; }
+html.fs-large { --fs-scale: 1.125; }
+html.fs-xlarge { --fs-scale: 1.3; }
+
+body { font-size: calc(15px * var(--fs-scale, 1)) !important; }
+.top-nav .logo { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.top-nav .back-btn { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.hero h1 { font-size: calc(22px * var(--fs-scale, 1)) !important; }
+.hero p { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.hero-icon { font-size: calc(32px * var(--fs-scale, 1)) !important; }
+.tip { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.intro { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.section-title { font-size: calc(20px * var(--fs-scale, 1)) !important; }
+.section-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.exercise { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.exercise-title { font-size: calc(16px * var(--fs-scale, 1)) !important; }
+.exercise-tag { font-size: calc(11px * var(--fs-scale, 1)) !important; }
+.steps { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.warning { font-size: calc(13px * var(--fs-scale, 1)) !important; }
+.summary { font-size: calc(14px * var(--fs-scale, 1)) !important; }
+.summary h3 { font-size: calc(18px * var(--fs-scale, 1)) !important; }
+.footer { font-size: calc(12px * var(--fs-scale, 1)) !important; }
+</style>
+<style id="minimax-killer-style">#minimax-floating-ball,#minimax-floating-ball *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important;}</style></head>
+<body>
+
+<!-- 字体调节工具条 -->
+<div class="font-toolbar">
+  <button class="font-btn" data-size="small" title="小号字">A</button>
+  <button class="font-btn active" data-size="medium" title="默认字">A</button>
+  <button class="font-btn" data-size="large" title="大字">A</button>
+  <button class="font-btn" data-size="xlarge" title="特大字">A</button>
+  <span class="font-btn-label">字</span>
+</div>
+
+<div class="top-nav">
+  <div class="logo">🦶 平衡训练</div>
+  <a href="index.html" class="back-btn">← 返回</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-icon">🦶⚖️</div>
+    <h1>SCA 平衡训练</h1>
+    <p>改善<strong>平衡</strong> · <strong>防跌倒</strong><br>
+    小脑 = 平衡的<strong>指挥官</strong></p>
+  </div>
+
+  <div class="tip">
+    <strong>🦶 SCA 平衡问题：</strong><br>
+    • 小脑萎缩 → <strong>平衡感最差</strong><br>
+    • 走路摇晃、站立不稳<br>
+    • 容易<strong>往一侧偏</strong><br>
+    • 平衡训练 = <strong>SCA 训练的核心</strong>
+  </div>
+
+  <!-- 1. 平衡 3 系统 -->
+  <div class="section">
+    <div class="section-title">⚖️ 1. 平衡的 3 个系统</div>
+
+    <div class="intro">
+      <strong>平衡靠 3 个系统</strong>：<br>
+      SCA 患者<strong>3 个全都受损</strong>，所以特别容易摔。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">系统 1：本体感觉（关节）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>位置：<strong>关节、肌腱</strong></li>
+        <li>作用：告诉大脑"肢体在哪"</li>
+        <li>SCA 影响：<strong>关节位置感模糊</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">系统 2：前庭（耳朵）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>位置：<strong>内耳</strong></li>
+        <li>作用：告诉大脑"头在转哪"</li>
+        <li>SCA 影响：<strong>旋转感异常</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">系统 3：视觉（眼睛）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>位置：<strong>眼睛</strong></li>
+        <li>作用：告诉大脑"周围环境"</li>
+        <li>SCA 影响：<strong>视觉-平衡协调差</strong></li>
+      </ul>
+    </div>
+
+    <div class="why-box">
+      <div class="why-label">小脑 训练原理：</div>
+      <strong>闭眼训练</strong> = 强迫前庭+本体接管，<strong>强化残余系统</strong>。
+    </div>
+  </div>
+
+  <!-- 2. 静态平衡 -->
+  <div class="section">
+    <div class="section-title">🧍 2. 静态平衡训练</div>
+
+    <div class="intro">
+      静态平衡 = <strong>站着不动</strong>的平衡。<br>
+      从<strong>最简单</strong>开始。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 1：双脚站立（必做，入门）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 1 周见效</span>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>双脚<strong>与肩同宽</strong>站立</div></div>
+        <div class="step"><div class="step-num">2</div><div>扶椅背（或不扶）</div></div>
+        <div class="step"><div class="step-num">3</div><div>睁眼<strong>保持 30 秒</strong></div></div>
+        <div class="step"><div class="step-num">4</div><div>闭眼<strong>保持 10 秒</strong></div></div>
+        <div class="step"><div class="step-num">5</div><div>每天 <strong>3 组</strong></div></div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 2：双脚并拢站（Romberg）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 1-2 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>双脚<strong>并拢</strong>（不分前后）</li>
+        <li>扶或不扶</li>
+        <li>睁眼 <strong>30 秒</strong> → 闭眼 <strong>10 秒</strong></li>
+        <li>每天 <strong>3 组</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 3：脚跟脚尖站（Tandem，必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐ 中等</span>
+        <span class="exercise-tag time">⏱️ 2 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>一只脚的<strong>脚跟</strong>贴另一只脚的<strong>脚尖</strong>（走钢丝）</li>
+        <li>扶墙</li>
+        <li>睁眼 <strong>30 秒</strong> → 闭眼 <strong>10 秒</strong></li>
+        <li>每天 <strong>3 组</strong></li>
+        <li>这是<strong>经典平衡测试</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 4：单脚站（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐⭐ 较难</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 3-4 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>扶椅背，<strong>单脚站立</strong></li>
+        <li>睁眼 <strong>30 秒</strong>，换脚</li>
+        <li>闭眼 <strong>10 秒</strong>（目标 30 秒）</li>
+        <li>每脚 <strong>3-5 组</strong></li>
+        <li>这是<strong>顶级平衡</strong>训练</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. 动态平衡 -->
+  <div class="section">
+    <div class="section-title">🚶 3. 动态平衡训练</div>
+
+    <div class="intro">
+      动态平衡 = <strong>动起来</strong>的平衡。<br>
+      实际生活中，<strong>几乎都是动态平衡</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 5：重心转移</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐ 入门</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>双脚<strong>与肩同宽</strong>站立，<strong>扶椅背</strong>（不扶也行）</li>
+          <li>慢慢把重心移到<strong>左脚</strong>（右脚轻点地），<strong>保持 5 秒</strong></li>
+          <li>慢<strong>回中间</strong>，再移向<strong>右脚</strong>，保持 5 秒</li>
+          <li>这是<strong>一步</strong>，重复 <strong>10 次</strong></li>
+          <li><strong>前后</strong>也能做：重心从脚跟<strong>→ 脚尖</strong>，5 秒×10 次</li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>练<strong>本体感觉</strong>（关节位置感）</li>
+          <li>小脑是<strong>重心计算中心</strong>，练这个=直接练小脑</li>
+          <li>过渡到<strong>走路</strong>、<strong>起坐</strong>这些动态动作</li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 注意：</strong>慢！<strong>不摔倒</strong>最重要，扶椅子/墙。头晕立即停。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 6：脚跟脚尖走（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐ 中等</span>
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>沿<strong>直线</strong>走，脚跟贴脚尖</li>
+        <li>距离 <strong>5-10 米</strong></li>
+        <li>扶墙</li>
+        <li>来回 <strong>5 趟</strong></li>
+        <li>这是<strong>动态平衡经典</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 7：侧向走</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>面向<strong>侧面</strong>站立（不是面向前方）</li>
+          <li>左脚<strong>先向左侧</strong>迈一步，右脚<strong>并拢</strong></li>
+          <li>重复 <strong>5 步</strong>到左，再<strong>反方向</strong> 5 步到右</li>
+          <li>这是 <strong>1 趟</strong>，重复 <strong>5 趟</strong></li>
+          <li><strong>全程扶墙</strong>（或者桌上）</li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么有效</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>走直线 = <strong>前后</strong>平衡</li>
+          <li>侧向走 = <strong>左右</strong>平衡</li>
+          <li>生活中“<strong>躲人</strong>”需要侧向反应</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 8：倒退走</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐ 中等</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>慢慢<strong>倒退</strong>走</li>
+        <li>必须<strong>有人陪</strong></li>
+        <li>强化<strong>本体感觉</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. 平衡板 -->
+  <div class="section">
+    <div class="section-title">🎯 4. 平衡板训练（中期推荐）</div>
+
+    <div class="intro">
+      平衡板 = <strong>不稳定训练</strong>。<br>
+      强迫本体+前庭+视觉<strong>协同工作</strong>。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 9：平衡板站立（推荐）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐ 中等</span>
+        <span class="exercise-tag time">⏱️ 5 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>买一个<strong>平衡板</strong>（圆的，100-300 元）</li>
+        <li>站在<strong>扶墙</strong></li>
+        <li>慢慢<strong>左右摇</strong>身体</li>
+        <li>保持 <strong>30 秒</strong></li>
+        <li>每天 <strong>5 分钟</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 10：平衡板下蹲</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐⭐ 较难</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 3-4 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>平衡板上<strong>慢慢下蹲</strong>（浅蹲）</li>
+        <li><strong>必有人陪</strong></li>
+        <li>每天 <strong>3-5 次</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. 干扰下平衡 -->
+  <div class="section">
+    <div class="section-title">🤹 5. 干扰下平衡</div>
+
+    <div class="intro">
+      实际生活中，平衡<strong>总被打断</strong>。<br>
+      训练<strong>被打断时</strong>还能保持平衡 = 真正实用。
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 11：转头平衡（必做）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐ 中等</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+        <span class="exercise-tag effect">📈 2-3 周见效</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>站立或走直线</li>
+        <li>同时<strong>头左右转</strong></li>
+        <li>模拟<strong>过马路时看左右</strong></li>
+        <li>每天 <strong>3 分钟</strong></li>
+        <li>这是<strong>过马路必练</strong></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 12：拍球平衡（推荐）</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag difficulty">⭐⭐ 中等</span>
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">动作详情</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>一只手<strong>扶椅背</strong>（别靠身体）</li>
+          <li>另一只手<strong>原地拍球</strong>（篮球/小足球）</li>
+          <li>左右手<strong>各拍 30 次</strong>（共 60 次）</li>
+          <li>重点不是拍多、而是<strong>身体不倒</strong></li>
+        </ul>
+      </div>
+      <div style="background: #f9fafb; border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 12px; margin: 8px 0;">
+        <div style="font-weight: 800; color: var(--primary-dark); font-size: calc(13px * var(--fs-scale, 1)) !important; margin-bottom: 4px;">为什么必练</div>
+        <ul style="font-size: calc(12px * var(--fs-scale, 1)) !important; color: var(--text); line-height: 1.7; margin-left: 16px;">
+          <li>走路 + 打哈欠 / 说话 / 提东西 = 常见分心场景</li>
+          <li>训练<strong>“分心+平衡”</strong>= 现实中能走稳</li>
+          <li>到了中期、后期必不可少</li>
+        </ul>
+      </div>
+      <div style="background: #fbeae5; border-left: 3px solid #c8553d; border-radius: 6px; padding: 10px 12px; margin: 8px 0 0 0; font-size: calc(12px * var(--fs-scale, 1)) !important; color: #7a2718; line-height: 1.7;">
+        <strong>⚠️ 注意：</strong>手不能拍太快/太用力。重点是<strong>身体平衡</strong>，不是拍球技术。
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">训练 13：边走边说话</div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">⏱️ 3 分钟</span>
+      </div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>走路时<strong>和别人聊天</strong></li>
+        <li>训练<strong>分心平衡</strong></li>
+        <li>必须<strong>有人陪</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 平衡评估 -->
+  <div class="section">
+    <div class="section-title">📊 6. 平衡评估（每月 1 次）</div>
+
+    <div class="exercise">
+      <div class="exercise-title">单脚站立测试（30 秒）</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>扶椅，<strong>单脚站</strong></li>
+        <li>看<strong>能坚持多少秒</strong></li>
+        <li>睁眼和闭眼各测一次</li>
+        <li>记录，每月对比</li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-title">Tandem 走测试</div>
+      <ul style="margin: 8px 0 0 20px; font-size: calc(13px * var(--fs-scale, 1)) !important; line-height: 1.8;">
+        <li>沿直线<strong>脚跟脚尖走 10 步</strong></li>
+        <li>看<strong>能不能走完</strong>（不偏斜、不扶）</li>
+        <li>记录，每月对比</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-label">⚠️ 平衡训练必看</div>
+    • <strong>必有人陪</strong>（中后期）<br>
+    • <strong>扶墙/椅</strong>再练<br>
+    • 头晕 → <strong>立即坐下</strong><br>
+    • <strong>疲劳时不练</strong>（易摔）<br>
+    • <strong>不赤脚</strong>在滑地练
+  </div>
+
+  <div class="summary">
+    <h3>🦶 平衡训练 · 核心要点</h3>
+    <p>
+      ✅ <strong>闭眼训练</strong> = 强化前庭+本体<br>
+      ✅ <strong>脚跟脚尖</strong> = 动态平衡经典<br>
+      ✅ <strong>单脚站</strong> = 顶级平衡<br>
+      ✅ <strong>平衡板</strong> = 中期推荐<br>
+      ✅ <strong>转头平衡</strong> = 过马路必练<br>
+      ✅ <strong>每月评估</strong> = 看进步
+    </p>
+  </div>
+
+  <div class="footer">
+    🦶 Mavis 整理 · SCA 平衡训练<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>setInterval(function(){var b=document.getElementById("minimax-floating-ball");if(b&&b.parentNode){b.parentNode.removeChild(b);}var s=document.querySelectorAll("style");for(var i=0;i<s.length;i++){if(s[i].textContent&&s[i].textContent.indexOf("minimax-floating-ball")>-1&&s[i].id!=="minimax-killer-style"){s[i].textContent="/* killed */";}}},100);</script>
+<script>
+(function(){
+  const saved = localStorage.getItem('sca-fontsize') || 'medium';
+  applyFont(saved);
+  document.querySelectorAll('.font-btn').forEach(btn => {
+    if (btn.getAttribute('data-size') === saved) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+    btn.addEventListener('click', function(){
+      const size = this.getAttribute('data-size');
+      applyFont(size);
+      localStorage.setItem('sca-fontsize', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  function applyFont(size){
+    document.documentElement.classList.remove('fs-small','fs-medium','fs-large','fs-xlarge');
+    document.documentElement.classList.add('fs-' + size);
+  }
+})();
+</script>
+</body>
+</html>

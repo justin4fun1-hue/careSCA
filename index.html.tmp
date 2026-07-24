@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b6cff">
+<title>🧠 SCA 患者自我管理系统</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #5b6cff;
+  --primary-dark: #4338ca;
+  --green: #10b981;
+  --orange: #f59e0b;
+  --pink: #ec4899;
+  --teal: #0ea5e9;
+  --purple: #a855f7;
+  --indigo: #6366f1;
+  --bg-1: #f0f4ff;
+  --bg-2: #e0e7ff;
+  --text: #1e1b4b;
+  --text-soft: #6b7280;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(91, 108, 255, 0.1);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+/* 顶部标题 */
+.system-title {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 20px 16px;
+  margin-bottom: 16px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(91, 108, 255, 0.2);
+}
+.system-title h1 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.system-title p {
+  font-size: 12px;
+  color: #c7d2fe;
+}
+
+/* 一级目录 */
+.l1 {
+  background: var(--card);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  border-left: 5px solid var(--primary);
+}
+.l1-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.l1-icon {
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.l1-info { flex: 1; }
+.l1-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.l1-sub {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.l1-arrow {
+  font-size: 18px;
+  color: var(--text-soft);
+  transition: transform 0.2s;
+}
+.l1.open .l1-arrow { transform: rotate(90deg); }
+.l1-body {
+  display: none;
+  padding: 0 16px 14px 16px;
+}
+.l1.open .l1-body { display: block; }
+
+/* 子目录内容 */
+.l1-item-list {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+/* 2 级目录（康复训练下的早中晚期）*/
+.l2 {
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+.l2-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.l2-icon { font-size: 20px; }
+.l2-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+}
+.l2-sub {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+.l2-arrow {
+  font-size: 14px;
+  color: var(--text-soft);
+  transition: transform 0.2s;
+}
+.l2.open .l2-arrow { transform: rotate(90deg); }
+.l2-body {
+  display: none;
+  padding: 0 12px 10px 12px;
+}
+.l2.open .l2-body { display: block; }
+
+/* 3 级目录（具体训练）*/
+.l3-item {
+  display: block;
+  padding: 10px 12px;
+  margin: 4px 0;
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+  border-left: 3px solid #c7d2fe;
+  transition: all 0.2s;
+}
+.l3-item:active {
+  background: #eef2ff;
+  transform: translateX(2px);
+}
+.l3-icon {
+  font-size: 18px;
+  margin-right: 6px;
+}
+.l3-title {
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-block;
+  vertical-align: middle;
+}
+.l3-sub {
+  font-size: 11px;
+  color: var(--text-soft);
+  display: block;
+  margin-top: 2px;
+  margin-left: 24px;
+}
+
+/* 简单项（无子目录）*/
+.simple-item {
+  display: block;
+  padding: 10px 12px;
+  margin: 4px 0;
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+  border-left: 3px solid #c7d2fe;
+}
+.simple-icon { font-size: 18px; margin-right: 6px; }
+.simple-title { font-size: 14px; font-weight: 700; }
+.simple-sub {
+  font-size: 11px;
+  color: var(--text-soft);
+  display: block;
+  margin-top: 2px;
+  margin-left: 24px;
+}
+
+/* 提示 */
+.tip {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: 12px;
+  color: #78350f;
+  line-height: 1.6;
+}
+.tip strong { color: #92400e; }
+
+.empty {
+  background: #f9fafb;
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-soft);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .system-title { padding: 16px 12px; }
+  .system-title h1 { font-size: 19px; }
+  .l1-header { padding: 12px 14px; }
+  .l1-icon { font-size: 24px; width: 36px; height: 36px; }
+  .l1-title { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 顶部系统标题 -->
+  <div class="system-title">
+    <h1>🧠 SCA 患者自我管理系统</h1>
+    <p>点击一级目录展开 · 简单明了 · 不画大饼</p>
+  </div>
+
+  <!-- ==================== 1. 康复训练 ==================== -->
+  <div class="l1 open" id="l1-train">
+    <div class="l1-header" onclick="toggleL1('l1-train')">
+      <div class="l1-icon" style="background: #eef2ff;">🧠</div>
+      <div class="l1-info">
+        <div class="l1-title">康复训练</div>
+        <div class="l1-sub">3 个子模块 · 早中晚期 + 痉挛与不适 + 8 大专项</div>
+      </div>
+      <div class="l1-arrow">▶</div>
+    </div>
+    <div class="l1-body">
+      <div class="l1-item-list">
+
+        <!-- 1.1 早/中/晚期康复计划 -->
+        <div class="l2 open" id="l2-stage">
+          <div class="l2-header" onclick="toggleL2('l2-stage')">
+            <div class="l2-icon">📋</div>
+            <div style="flex: 1;">
+              <div class="l2-title">早/中/晚期康复计划</div>
+              <div class="l2-sub">按病程分阶段训练</div>
+            </div>
+            <div class="l2-arrow">▶</div>
+          </div>
+          <div class="l2-body">
+            <a href="stage-early.html" class="l3-item" style="border-left-color: #10b981;">
+              <span class="l3-icon">🟢</span>
+              <span class="l3-title">早期 · 可独立行走</span>
+              <span class="l3-sub">黄金期 · 走路 + 拉伸 + 精细动作</span>
+            </a>
+            <a href="stage-mid.html" class="l3-item" style="border-left-color: #f59e0b;">
+              <span class="l3-icon">🟡</span>
+              <span class="l3-title">中期 · 扶墙 / 扶拐 / 轮椅过渡</span>
+              <span class="l3-sub">安全 + 防跌倒 + 坐位训练</span>
+            </a>
+            <a href="stage-late.html" class="l3-item" style="border-left-color: #ef4444;">
+              <span class="l3-icon">🔴</span>
+              <span class="l3-title">晚期 · 坐轮椅 / 卧床</span>
+              <span class="l3-sub">防压疮 + 防呛咳 + 有尊严</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 1.3 8 大专项康复训练 -->
+        <div class="l2-item" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left: 4px solid #f59e0b; cursor: pointer;" onclick="const c=document.getElementById('special-train'); const a=document.getElementById('special-train-arrow'); const s=c.style.display==='block'; c.style.display=s?'none':'block'; a.textContent=s?'▼':'▲';">
+          <span class="l2-icon">🎯</span>
+          <span class="l2-title" style="color: #92400e;">8 大专项康复训练</span>
+          <span class="l2-sub" style="color: #a16207;">步态·姿势·呼吸·平衡·协调·构音·眼动·二便</span>
+          <span class="l2-arrow" id="special-train-arrow">▲</span>
+        </div>
+        <div id="special-train" class="l3-container" style="display: block;">
+          <a href="gait.html" class="l3-item" style="border-left-color: #dc2626;">
+            <span class="l3-icon">🚶</span>
+            <span class="l3-title">步态训练</span>
+            <span class="l3-sub">17 个训练 · 脚跟/迈步/转弯/上下楼</span>
+          </a>
+          <a href="posture.html" class="l3-item" style="border-left-color: #7c3aed;">
+            <span class="l3-icon">🧍</span>
+            <span class="l3-title">姿势训练</span>
+            <span class="l3-sub">11 个训练 · 贴墙/扩胸/颈深肌/侧弯</span>
+          </a>
+          <a href="breath.html" class="l3-item" style="border-left-color: #0891b2;">
+            <span class="l3-icon">🌬️</span>
+            <span class="l3-title">呼吸训练</span>
+            <span class="l3-sub">11 个训练 · 腹式/4-7-8/方块/抗焦虑</span>
+          </a>
+          <a href="balance.html" class="l3-item" style="border-left-color: #f97316;">
+            <span class="l3-icon">🦶</span>
+            <span class="l3-title">平衡训练</span>
+            <span class="l3-sub">13 个训练 · 3 系统/VOR/单脚/平衡板</span>
+          </a>
+          <a href="coordination.html" class="l3-item" style="border-left-color: #8b5cf6;">
+            <span class="l3-icon">🤹</span>
+            <span class="l3-title">协调训练</span>
+            <span class="l3-sub">16 个训练 · 指鼻/接球/交替/精细动作</span>
+          </a>
+          <a href="speech.html" class="l3-item" style="border-left-color: #ec4899;">
+            <span class="l3-icon">🗣️</span>
+            <span class="l3-title">构音障碍训练</span>
+            <span class="l3-sub">17 个训练 · 呼吸/唇舌/节拍/朗读</span>
+          </a>
+          <a href="eye.html" class="l3-item" style="border-left-color: #0ea5e9;">
+            <span class="l3-icon">👀</span>
+            <span class="l3-title">眼动训练</span>
+            <span class="l3-sub">12 个训练 · VOR/眼跳/追视/远近</span>
+          </a>
+          <a href="bladder-bowel.html" class="l3-item" style="border-left-color: #0891b2;">
+            <span class="l3-icon">🚻</span>
+            <span class="l3-title">二便训练</span>
+            <span class="l3-sub">11 个训练 · 膀胱/盆底/便秘/饮水</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 服药记录 ==================== -->
+  <div class="l1" id="l1-med">
+    <div class="l1-header" onclick="toggleL1('l1-med')">
+      <div class="l1-icon" style="background: #fef3c7;">💊</div>
+      <div class="l1-info">
+        <div class="l1-title">服药记录</div>
+        <div class="l1-sub">中药 / 西药 · 打印 + 保存图片</div>
+      </div>
+      <div class="l1-arrow">▶</div>
+    </div>
+    <div class="l1-body">
+      <div class="l1-item-list">
+        <a href="medication.html" class="simple-item" style="border-left-color: #f59e0b;">
+          <span class="simple-icon">💊</span>
+          <span class="simple-title">打开服药记录</span>
+          <span class="simple-sub">药名 / 剂量 / 次数 / 片数 · 随时记录</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. 衣 ==================== -->
+  <div class="l1" id="l1-clothes">
+    <div class="l1-header" onclick="toggleL1('l1-clothes')">
+      <div class="l1-icon" style="background: #fce7f3;">👕</div>
+      <div class="l1-info">
+        <div class="l1-title">衣</div>
+        <div class="l1-sub">衣物选择 · 穿脱技巧 · 洗衣</div>
+      </div>
+      <div class="l1-arrow">▶</div>
+    </div>
+    <div class="l1-body">
+      <div class="l1-item-list">
+        <a href="clothes.html" class="simple-item" style="border-left-color: #ec4899;">
+          <span class="simple-icon">👕</span>
+          <span class="simple-title">打开衣模块</span>
+          <span class="simple-sub">衣物选择 + 穿脱 + 洗衣 + 鞋拔/升降架</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 食 ==================== -->
+  <div class="l1" id="l1-food">
+    <div class="l1-header" onclick="toggleL1('l1-food')">
+      <div class="l1-icon" style="background: #d1fae5;">🍜</div>
+      <div class="l1-info">
+        <div class="l1-title">食</div>
+        <div class="l1-sub">做饭 · 进食姿势 · 呛咳预防 · 营养</div>
+      </div>
+      <div class="l1-arrow">▶</div>
+    </div>
+    <div class="l1-body">
+      <div class="l1-item-list">
+        <a href="food.html" class="simple-item" style="border-left-color: #10b981;">
+          <span class="simple-icon">🍜</span>
+          <span class="simple-title">打开食模块</span>
+          <span class="simple-sub">做饭安全 + 进食姿势 + 防呛咳 + 营养补充</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. 住 ==================== -->
+  <div class="l1" id="l1-home">
+    <div class="l1-header" onclick="toggleL1('l1-home')">
+      <div class="l1-icon" style="background: #cffafe;">🏠</div>
+      <div class="l1-info">
+        <div class="l1-title">住</div>
+        <div class="l1-sub">居家改造 · 浴室防滑 · 睡眠</div>
+      </div>
+      <div class="l1-arrow">▶</div>
+    </div>
+    <div class="l1-body">
+      <div class="l1-item-list">
+        <a href="home.html" class="simple-item" style="border-left-color: #0ea5e9;">
+          <span class="simple-icon">🏠</span>
+          <span class="simple-title">打开住模块</span>
+          <span class="simple-sub">全屋改造 + 浴室防滑 + 睡眠卫生 + 智能家居</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. 行 ==================== -->
+  <div class="l1" id="l1-transport">
+    <div class="l1-header" onclick="toggleL1('l1-transport')">
+      <div class="l1-icon" style="background: #fef3c7;">🚶</div>
+      <div class="l1-info">
+        <div class="l1-title">行</div>
+        <div class="l1-sub">出行准备 · 拐杖轮椅 · 公交长途 · 购物</div>
+      </div>
+      <div class="l1-arrow">▶</div>
+    </div>
+    <div class="l1-body">
+      <div class="l1-item-list">
+        <a href="transport.html" class="simple-item" style="border-left-color: #f59e0b;">
+          <span class="simple-icon">🚶</span>
+          <span class="simple-title">打开行模块</span>
+          <span class="simple-sub">出行准备 + 拐杖/轮椅 + 公交/高铁 + 购物技巧</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 使用说明：</strong><br>
+    • 点击<strong>一级目录</strong>（🧠💊👕🍜🏠🚶）展开/收起<br>
+    • 点击<strong>二级目录</strong>（📋早中晚期）展开/收起<br>
+    • 点击<strong>具体训练</strong>直接打开对应页面<br>
+    • 衣/食/住/行待你提供内容后填充
+  </div>
+
+  <div class="footer">
+    🧠 Mavis 整理 · SCA 患者自我管理系统 · 目录式导航<br>
+    不画大饼 · 陪你同行
+  </div>
+
+</div>
+
+<script>
+// 切换一级目录
+function toggleL1(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// 切换二级目录
+function toggleL2(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
+        <!-- 1.2 痉挛训练（合并：6 部位 + 面部 + 全身 + 感觉） -->
+        <div class="l2" id="l2-spasms">
+          <div class="l2-header" onclick="toggleL2('l2-spasms')">
+            <div class="l2-icon">💪</div>
+            <div style="flex: 1;">
+              <div class="l2-title">痉挛与不适训练</div>
+              <div class="l2-sub">6 部位 · 面部 · 全身 · 头晕 · 麻木 · 疼痛 · 11 个模块</div>
+            </div>
+            <div class="l2-arrow">▶</div>
+          </div>
+          <div class="l2-body">
+
+            <!-- 1.2.1 6 部位痉挛 -->
+            <div class="l3-item" style="background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border-left: 4px solid #a855f7; cursor: pointer; display: flex; align-items: center;" onclick="const c=document.getElementById('l3-6parts'); const a=document.getElementById('l3-6parts-arrow'); const s=c.style.display==='block'; c.style.display=s?'none':'block'; a.textContent=s?'▶':'▼';">
+              <span class="l3-icon">🦴</span>
+              <div style="flex: 1;">
+                <span class="l3-title" style="display: block;">6 部位痉挛训练</span>
+                <span class="l3-sub" style="display: block;">颈/肩/手/臂/腿/小腿 · 27 个训练</span>
+              </div>
+              <a href="spasm.html" class="l3-item" style="margin: 0; padding: 6px 12px; background: #a855f7; color: white; font-size: 12px; flex-shrink: 0;" onclick="event.stopPropagation();">打开 →</a>
+              <span class="l2-arrow" style="margin-left: 6px;" id="l3-6parts-arrow">▶</span>
+            </div>
+            <div id="l3-6parts" class="l3-container" style="display: none; margin-left: 16px;">
+              <a href="spasm.html#neck" class="l3-item" style="border-left-color: #a855f7;">
+                <span class="l3-icon">🦴</span>
+                <span class="l3-title">脖子痉挛</span>
+                <span class="l3-sub">3 个训练 · 缓解颈部僵硬</span>
+              </a>
+              <a href="spasm.html#shoulder" class="l3-item" style="border-left-color: #a855f7;">
+                <span class="l3-icon">🤷</span>
+                <span class="l3-title">肩膀痉挛</span>
+                <span class="l3-sub">4 个训练 · 缓解肩部僵硬</span>
+              </a>
+              <a href="spasm.html#hand" class="l3-item" style="border-left-color: #a855f7;">
+                <span class="l3-icon">✋</span>
+                <span class="l3-title">手部痉挛</span>
+                <span class="l3-sub">5 个训练 · 缓解握拳松不开</span>
+              </a>
+              <a href="spasm.html#arm" class="l3-item" style="border-left-color: #a855f7;">
+                <span class="l3-icon">💪</span>
+                <span class="l3-title">手臂痉挛</span>
+                <span class="l3-sub">5 个训练 · 扶拐后必做</span>
+              </a>
+              <a href="spasm.html#thigh" class="l3-item" style="border-left-color: #a855f7;">
+                <span class="l3-icon">🦵</span>
+                <span class="l3-title">大腿痉挛</span>
+                <span class="l3-sub">4 个训练 · 缓解迈步困难</span>
+              </a>
+              <a href="spasm.html#calf" class="l3-item" style="border-left-color: #a855f7;">
+                <span class="l3-icon">🦶</span>
+                <span class="l3-title">小腿痉挛</span>
+                <span class="l3-sub">6 个训练 · 含夜间抽筋急救</span>
+              </a>
+            </div>
+
+            <!-- 1.2.2 面部痉挛 -->
+            <a href="face.html" class="l3-item" style="border-left-color: #ec4899;">
+              <span class="l3-icon">😊</span>
+              <span class="l3-title">面部肌肉痉挛 16 式</span>
+              <span class="l3-sub">眉毛/眼/嘴/下巴/舌头 · 5 部位</span>
+            </a>
+
+            <!-- 1.2.3 全身痉挛 3 法 -->
+            <a href="spasm-global.html" class="l3-item" style="border-left-color: #7c3aed;">
+              <span class="l3-icon">🧘</span>
+              <span class="l3-title">全身痉挛 3 大缓解法</span>
+              <span class="l3-sub">温水浴/PMR/卧位拉伸 · 30 年验证</span>
+            </a>
+
+            <!-- 1.2.4 头晕训练 -->
+            <a href="dizziness.html" class="l3-item" style="border-left-color: #0891b2;">
+              <span class="l3-icon">🌀</span>
+              <span class="l3-title">SCA3 头晕康复 15 式</span>
+              <span class="l3-sub">凝视/前庭/平衡/颈部/脱敏 · 6 大方法</span>
+            </a>
+
+            <!-- 1.2.5 手脚麻木 -->
+            <a href="numbness.html" class="l3-item" style="border-left-color: #dc2626;">
+              <span class="l3-icon">❄️</span>
+              <span class="l3-title">手脚麻木冰冷 14 式</span>
+              <span class="l3-sub">保暖/抖动/按摩/抓握/足部/营养</span>
+            </a>
+
+            <!-- 1.2.6 手脚疼痛 -->
+            <a href="pain.html" class="l3-item" style="border-left-color: #9333ea;">
+              <span class="l3-icon">🔥</span>
+              <span class="l3-title">手脚疼痛 15 式</span>
+              <span class="l3-sub">脱敏/镜像/放松/拉伸/门控/营养</span>
+            </a>
+
+            <!-- 1.2.7 睡前瑜伽 -->
+            <a href="yoga.html" class="l3-item" style="border-left-color: #6366f1;">
+              <span class="l3-icon">🌙</span>
+              <span class="l3-title">睡前瑜伽 8 式</span>
+              <span class="l3-sub">助眠 · 减压 · 缓解痉挛 · 25 分钟</span>
+            </a>
+
+          </div>
+        </div>
+
